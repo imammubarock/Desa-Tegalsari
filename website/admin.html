@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Admin Panel – Website Desa Tegalsari</title>
+    <link rel="icon" type="image/png" href="logo-desa-tegalsari.png">
+    <style>
+        :root {
+            --bg: #f4f7f2;
+            --surface: #ffffff;
+            --text: #1d2b20;
+            --muted: #5b6b5f;
+            --primary: #2f7d4f;
+            --primary-dark: #23613c;
+            --accent: #e9a23b;
+            --danger: #d94848;
+            --line: #dfe8da;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #101a13;
+            --surface: #18271d;
+            --text: #e8f2ea;
+            --muted: #9fb3a5;
+            --primary: #5fc08a;
+            --primary-dark: #48a673;
+            --accent: #f0b552;
+            --danger: #f06565;
+            --line: #243a2b;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        /* Login Screen */
+        .login-wrap {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .07)
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px
+        }
+
+        .login-brand img {
+            height: 46px;
+            width: auto
+        }
+
+        .login-brand h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: var(--primary)
+        }
+
+        .login-brand p {
+            margin: 2px 0 0;
+            font-size: .85rem;
+            color: var(--muted)
+        }
+
+        /* Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh
+        }
+
+        aside {
+            background: var(--surface);
+            border-right: 1px solid var(--line);
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto
+        }
+
+        .side-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px 14px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 8px
+        }
+
+        .side-brand img {
+            height: 36px
+        }
+
+        .side-brand b {
+            display: block;
+            color: var(--primary);
+            font-size: 1rem
+        }
+
+        .side-brand small {
+            color: var(--muted);
+            font-size: .78rem
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            font-weight: 600;
+            font-size: .92rem;
+            cursor: pointer;
+            text-align: left;
+            width: 100%
+        }
+
+        .nav-item:hover {
+            background: var(--bg);
+            color: var(--text)
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .badge-cnt {
+            background: var(--accent);
+            color: #1d2b20;
+            font-size: .74rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 99px
+        }
+
+        .side-foot {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .main-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 30
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 1.15rem
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .content {
+            padding: 24px;
+            max-width: 1120px;
+            width: 100%
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px
+        }
+
+        .card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .card-head h3 {
+            margin: 0;
+            font-size: 1.05rem
+        }
+
+        .card-head p {
+            margin: 2px 0 0;
+            font-size: .85rem;
+            color: var(--muted)
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .field {
+            margin-bottom: 12px
+        }
+
+        .field label {
+            display: block;
+            font-size: .84rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 5px
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--text);
+            font: inherit;
+            font-size: .92rem
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: .88rem;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            opacity: .92
+        }
+
+        .btn.p {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff
+        }
+
+        .btn.d {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff
+        }
+
+        .btn.sm {
+            padding: 6px 10px;
+            font-size: .8rem;
+            border-radius: 8px
+        }
+
+        .btn:disabled {
+            opacity: .55;
+            cursor: not-allowed
+        }
+
+        /* Editable List Items */
+        .row-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .row-item {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .row-item-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--primary)
+        }
+
+        .row-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px
+        }
+
+        .msg-item {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px
+        }
+
+        .msg-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: .84rem;
+            color: var(--muted)
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 99px;
+            font-size: .75rem;
+            font-weight: 700;
+            background: var(--line);
+            color: var(--text)
+        }
+
+        .status-pill.Baru {
+            background: var(--accent);
+            color: #1d2b20
+        }
+
+        .status-pill.Selesai {
+            background: var(--primary);
+            color: #fff
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--text);
+            color: var(--bg);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: .9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .25s, transform .25s;
+            pointer-events: none
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .upload-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 8px 10px;
+            border: 1px dashed var(--line);
+            border-radius: 10px;
+            background: var(--bg)
+        }
+
+        .upload-preview {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            flex-shrink: 0
+        }
+
+        .upload-preview.round {
+            border-radius: 50%
+        }
+
+        .slide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px
+        }
+
+        .slide-thumb {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            aspect-ratio: 16 / 9;
+            background: var(--bg)
+        }
+
+        .slide-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .slide-thumb button {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(217, 72, 72, .92);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1
+        }
+
+        .mob-btn {
+            display: none
+        }
+
+        @media (max-width: 860px) {
+            .app {
+                grid-template-columns: 1fr
+            }
+
+            aside {
+                display: none;
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: 260px;
+                z-index: 60;
+                box-shadow: 10px 0 30px rgba(0, 0, 0, .2)
+            }
+
+            aside.open {
+                display: flex
+            }
+
+            .mob-btn {
+                display: inline-flex
+            }
+
+            .grid-2,
+            .grid-4 {
+                grid-template-columns: 1fr
+            }
+
+            .content {
+                padding: 16px
+            }
+        }
+
+        .apb-admin-kpi {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 14px
+        }
+
+        .apb-kpi-box {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 12px
+        }
+
+        .apb-kpi-box small {
+            display: block;
+            font-size: .75rem;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .apb-kpi-box strong {
+            display: block;
+            font-size: 1rem;
+            margin-top: 2px;
+            color: var(--text)
+        }
+
+        .apb-kpi-box span {
+            font-size: .76rem;
+            color: var(--muted)
+        }
+
+        .apb-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px
+        }
+
+        .apb-pill {
+            padding: 6px 13px;
+            border-radius: 99px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--muted);
+            font: inherit;
+            font-size: .84rem;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .apb-pill.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary)
+        }
+
+        .jenis-badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 99px;
+            font-size: .73rem;
+            font-weight: 700;
+            margin-left: 6px
+        }
+
+        .jenis-badge.Pendapatan {
+            background: rgba(47, 125, 79, .15);
+            color: var(--primary)
+        }
+
+        .jenis-badge.Belanja {
+            background: rgba(37, 99, 235, .14);
+            color: #2563eb
+        }
+
+        .jenis-badge.Pembiayaan {
+            background: rgba(233, 162, 59, .2);
+            color: #b4690e
+        }
+
+        @media (max-width: 860px) {
+            .apb-admin-kpi {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LOGIN SCREEN -->
+    <div class="login-wrap" id="loginView">
+        <div class="login-card">
+            <div class="login-brand">
+                <img src="logo-desa-tegalsari.png" alt="Logo Desa Tegalsari">
+                <div>
+                    <h1>Admin Panel Desa Tegalsari</h1>
+                    <p>Pengaturan Sistem • Database Google Spreadsheet</p>
+                </div>
+            </div>
+            <div class="field">
+                <label for="loginUser">Username</label>
+                <input id="loginUser" type="text" placeholder="admin" autocomplete="username">
+            </div>
+            <div class="field">
+                <label for="loginPass">Password</label>
+                <input id="loginPass" type="password" placeholder="Masukkan password" autocomplete="current-password">
+            </div>
+            <details style="margin-bottom:14px;font-size:.84rem;color:var(--muted)">
+                <summary style="cursor:pointer;font-weight:600;margin-bottom:8px">Pengaturan URL Web App GAS</summary>
+                <input id="loginGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+            </details>
+            <div id="loginErr" style="color:var(--danger);font-size:.86rem;margin-bottom:10px;display:none"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn p" id="btnLogin" style="flex:1">Masuk Admin Panel</button>
+                <a class="btn" href="index.html">← Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="app hidden" id="appView">
+        <aside id="sidebar">
+            <div class="side-brand">
+                <img src="logo-desa-tegalsari.png" alt="Logo">
+                <div>
+                    <b>Desa Tegalsari</b>
+                    <small>Pengaturan Sistem</small>
+                </div>
+            </div>
+            <button class="nav-item active" data-tab="umum">⚙️ Umum &amp; Statistik</button>
+            <button class="nav-item" data-tab="profil">🏛️ Visi, Misi &amp; Sejarah</button>
+            <button class="nav-item" data-tab="perangkat">👔 Perangkat Desa</button>
+            <button class="nav-item" data-tab="bpd">👥 BPD (9 Anggota)</button>
+            <button class="nav-item" data-tab="apbdes">💰 Transparansi APBDes</button>
+            <button class="nav-item" data-tab="pembangunan">🏗️ Realisasi Pembangunan</button>
+            <button class="nav-item" data-tab="konten">📋 Layanan &amp; Potensi</button>
+            <button class="nav-item" data-tab="berita">📰 Berita Desa</button>
+            <button class="nav-item" data-tab="pesan">
+                <span>💬 Pesan Warga</span>
+                <span class="badge-cnt hidden" id="badgePesan">0</span>
+            </button>
+            <button class="nav-item" data-tab="sistem">🔐 Keamanan &amp; Koneksi</button>
+
+            <div class="side-foot">
+                <a class="btn" href="index.html" target="_blank">🌐 Lihat Website ↗</a>
+                <button class="btn d" id="btnLogout">Keluar</button>
+            </div>
+        </aside>
+
+        <div class="main-col">
+            <div class="topbar">
+                <div style="display:flex;align-items:center;gap:10px">
+                    <button class="btn sm mob-btn" id="btnMobMenu">☰</button>
+                    <h2 id="pageTitle">Umum &amp; Statistik</h2>
+                </div>
+                <div class="top-actions">
+                    <button class="btn sm" id="btnRefresh">↻ Muat Ulang</button>
+                    <button class="btn sm" id="btnTheme" title="Ganti tema">🌙</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- TAB 1: UMUM & STATISTIK -->
+                <div class="tab-panel" data-panel="umum">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Identitas Desa &amp; Hero Beranda</h3>
+                                <p>Mengatur nama desa, logo, tampilan hero, dan link frame surat online</p>
+                            </div>
+                            <button class="btn p" onclick="saveSettingsForm()">💾 Simpan Pengaturan</button>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label>Nama Desa</label><input data-set="nama_desa"></div>
+                            <div class="field">
+                                <label>Logo Desa</label>
+                                <input type="hidden" data-set="logo_url" id="inp_logo_url">
+                                <div class="upload-box">
+                                    <img class="upload-preview" id="prev_logo_url" src="logo-desa-tegalsari.png" alt="Logo">
+                                    <input type="file" id="file_logo_url" accept="image/*" class="hidden"
+                                        onchange="uploadSettingImage('logo_url', this, 500, true)">
+                                    <button type="button" class="btn sm"
+                                        onclick="document.getElementById('file_logo_url').click()">📤 Upload Logo</button>
+                                </div>
+                            </div>
+                            <div class="field"><label>Kecamatan</label><input data-set="kecamatan"></div>
+                            <div class="field"><label>Kabupaten</label><input data-set="kabupaten"></div>
+                            <div class="field"><label>Badge Hero</label><input data-set="hero_badge"></div>
+                            <div class="field"><label>Tagline Judul Hero</label><input data-set="hero_judul"></div>
+                        </div>
+                        <div class="field"><label>Deskripsi Hero</label><textarea rows="2"
+                                data-set="hero_deskripsi"></textarea></div>
+                        <div class="field">
+                            <label>Gambar Slideshow Latar Beranda</label>
+                            <textarea class="hidden" data-set="hero_slides" id="inp_hero_slides"></textarea>
+                            <div class="slide-grid" id="slidePreviewGrid"></div>
+                            <input type="file" id="file_hero_slides" accept="image/*" multiple class="hidden"
+                                onchange="uploadSlideImages(this)">
+                            <button type="button" class="btn sm"
+                                onclick="document.getElementById('file_hero_slides').click()">📤 + Upload Gambar Slide</button>
+                        </div>
+                        <div class="field"><label>URL Frame Layanan Surat Online</label><input
+                                data-set="url_surat_online" placeholder="https://pelayanan.tegalsari.id/"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Data Statistik Ringkas</h3>
+                                <p>Ditampilkan di halaman Beranda dan Data Desa</p>
+                            </div>
+                        </div>
+                        <div class="grid-4">
+                            <div class="field"><label>Jumlah Penduduk</label><input type="number"
+                                    data-set="stat_penduduk"></div>
+                            <div class="field"><label>Kepala Keluarga</label><input type="number" data-set="stat_kk">
+                            </div>
+                            <div class="field"><label>Jumlah Dusun</label><input type="number" data-set="stat_dusun">
+                            </div>
+                            <div class="field"><label>UMKM Aktif</label><input type="number" data-set="stat_umkm"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Kontak &amp; Footer</h3>
+                                <p>Informasi kantor desa pada halaman Hubungi Kami dan bagian bawah website</p>
+                            </div>
+                            <button class="btn p" onclick="saveSettingsForm()">💾 Simpan Pengaturan</button>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label>Alamat Kantor Desa</label><input data-set="alamat"></div>
+                            <div class="field"><label>Nomor Telepon</label><input data-set="telepon"></div>
+                            <div class="field"><label>Email Resmi</label><input data-set="email"></div>
+                            <div class="field"><label>Jam Pelayanan</label><input data-set="jam_layanan"></div>
+                        </div>
+                        <div class="field"><label>Teks Footer</label><input data-set="footer_text"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: VISI, MISI, SEJARAH & DUSUN -->
+                <div class="tab-panel hidden" data-panel="profil">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Visi &amp; Misi Kepala Desa</h3>
+                                <p>Tulis setiap poin misi di baris baru (Enter)</p>
+                            </div>
+                            <button class="btn p" onclick="saveSettingsForm()">💾 Simpan Visi, Misi &amp; Sejarah</button>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field"><label>Nama Kepala Desa</label><input data-set="nama_kades"></div>
+                            <div class="field">
+                                <label>Foto Kepala Desa</label>
+                                <input type="hidden" data-set="foto_kades" id="inp_foto_kades">
+                                <div class="upload-box">
+                                    <img class="upload-preview round" id="prev_foto_kades" src="" alt="Foto Kades">
+                                    <input type="file" id="file_foto_kades" accept="image/*" class="hidden"
+                                        onchange="uploadSettingImage('foto_kades', this, 600, false)">
+                                    <button type="button" class="btn sm"
+                                        onclick="document.getElementById('file_foto_kades').click()">📤 Upload Foto</button>
+                                    <button type="button" class="btn sm d"
+                                        onclick="clearSettingImage('foto_kades')">Hapus</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field"><label>Visi Kepala Desa</label><textarea rows="2"
+                                data-set="visi_kades"></textarea></div>
+                        <div class="field"><label>Misi Kepala Desa (1 baris = 1 poin)</label><textarea rows="6"
+                                data-set="misi_kades"></textarea></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Sejarah &amp; Gambaran Wilayah</h3>
+                                <p>Ditampilkan pada menu Profil Desa → Sejarah &amp; Wilayah</p>
+                            </div>
+                            <button class="btn p" onclick="saveSettingsForm()">💾 Simpan</button>
+                        </div>
+                        <div class="field"><label>Paragraf 1</label><textarea rows="3" data-set="sejarah_p1"></textarea>
+                        </div>
+                        <div class="field"><label>Paragraf 2</label><textarea rows="3" data-set="sejarah_p2"></textarea>
+                        </div>
+                        <div class="field"><label>Paragraf 3</label><textarea rows="3" data-set="sejarah_p3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Pembagian Wilayah (Dusun)</h3>
+                                <p>Daftar dusun di Desa Tegalsari</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('Dusun')">+ Tambah Dusun</button>
+                                <button class="btn p" onclick="saveTableData('Dusun')">💾 Simpan Dusun</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-Dusun"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PERANGKAT DESA -->
+                <div class="tab-panel hidden" data-panel="perangkat">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Struktur Kepala Desa &amp; Perangkat Desa</h3>
+                                <p>Kategori: Kepala Desa, Sekretaris Desa, Kaur, Kasi, Kadus</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('Perangkat')">+ Tambah Perangkat</button>
+                                <button class="btn p" onclick="saveTableData('Perangkat')">💾 Simpan Perangkat</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-Perangkat"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: BPD -->
+                <div class="tab-panel hidden" data-panel="bpd">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Badan Permusyawaratan Desa (BPD)</h3>
+                                <p>Posisi: Ketua, Wakil Ketua, Sekretaris, Anggota (dilengkapi foto &amp; asal dusun)</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('BPD')">+ Tambah BPD</button>
+                                <button class="btn p" onclick="saveTableData('BPD')">💾 Simpan BPD</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-BPD"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4B: TRANSPARANSI APBDES -->
+                <div class="tab-panel hidden" data-panel="apbdes">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Sumber Data APBDes (Sinkronisasi Spreadsheet Keuangan)</h3>
+                                <p>Hubungkan langsung (Read-Only) ke Spreadsheet Kaur Keuangan agar website terupdate otomatis tanpa input ulang. Kosongkan jika ingin input manual.</p>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button type="button" class="btn sm" onclick="syncExternalApbdesNow()">🔄 Muat Ulang Live</button>
+                                <button type="button" class="btn p" onclick="saveApbdesSource()">💾 Simpan &amp; Sinkronkan</button>
+                            </div>
+                        </div>
+                        <div class="field" style="margin-bottom:10px">
+                            <label>ID atau URL Spreadsheet Keuangan APBDes</label>
+                            <input data-set="apbdes_external_id" id="inp_apbdes_external_id" placeholder="1lQtwes4ScNIZWlX8E2Z4YDogfauo6twWzXulJfx8YAU (kosongkan untuk mode input manual)">
+                        </div>
+                        <div id="apbExternalStatus" style="font-size:.86rem;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--muted)">
+                            Memeriksa status sumber data APBDes...
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Dokumen Perdes APBDes (Tombol Unduh PDF)</h3>
+                                <p>Tempel link Google Drive / PDF Perdes atau upload langsung agar warga bisa mengunduh di halaman Transparansi APBDes</p>
+                            </div>
+                            <button class="btn p" onclick="saveSettingsForm()">💾 Simpan Dokumen Perdes</button>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Judul / Nomor Perdes APBDes</label>
+                                <input data-set="apbdes_perdes_judul" placeholder="Perdes No. 1 Tahun 2026 tentang APBDes Desa Tegalsari">
+                            </div>
+                            <div class="field">
+                                <label>Tautan File PDF Perdes</label>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                    <input data-set="apbdes_perdes_url" id="inp_apbdes_perdes_url" placeholder="https://drive.google.com/file/d/..." style="flex:1;min-width:180px" oninput="syncPerdesPreview()">
+                                    <input type="file" id="file_apbdes_perdes" accept=".pdf,application/pdf" class="hidden" onchange="uploadPerdesPdf(this)">
+                                    <button type="button" class="btn sm" onclick="document.getElementById('file_apbdes_perdes').click()">📤 Upload PDF</button>
+                                    <a id="btnPreviewPerdes" class="btn sm hidden" href="#" target="_blank" rel="noopener">👁️ Buka</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3 id="apbListCardTitle">Rincian APBDes (Pendapatan, Belanja &amp; Pembiayaan)</h3>
+                                <p id="apbListCardDesc">Isi nominal dalam angka Rupiah tanpa titik (contoh: 650000000). Data otomatis dikelompokkan per Tahun &amp; Jenis.</p>
+                            </div>
+                            <div id="apbManualActions" style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button class="btn sm" onclick="addApbdesRow('Pendapatan')">+ Pendapatan</button>
+                                <button class="btn sm" onclick="addApbdesRow('Belanja')">+ Belanja</button>
+                                <button class="btn sm" onclick="addApbdesRow('Pembiayaan')">+ Pembiayaan</button>
+                                <button class="btn sm" onclick="seedApbdesExtras()" title="Isi contoh data Pendapatan & Pembiayaan jika belum ada">✨ Contoh Pendapatan &amp; Pembiayaan</button>
+                                <button class="btn p" onclick="saveTableData('APBDes')">💾 Simpan APBDes</button>
+                            </div>
+                        </div>
+                        <div class="apb-admin-kpi" id="apbdesSummary"></div>
+                        <div class="apb-pills" id="apbdesFilterBar">
+                            <button type="button" class="apb-pill active" data-apb-filter="Semua" onclick="setApbdesFilter('Semua')">Semua</button>
+                            <button type="button" class="apb-pill" data-apb-filter="Pendapatan" onclick="setApbdesFilter('Pendapatan')">💰 Pendapatan</button>
+                            <button type="button" class="apb-pill" data-apb-filter="Belanja" onclick="setApbdesFilter('Belanja')">📊 Belanja (5 Bidang)</button>
+                            <button type="button" class="apb-pill" data-apb-filter="Pembiayaan" onclick="setApbdesFilter('Pembiayaan')">🔄 Pembiayaan</button>
+                        </div>
+                        <datalist id="dl-apb-Pendapatan">
+                            <option value="Pendapatan Asli Desa (PADes)">
+                            <option value="Dana Desa (DD)">
+                            <option value="Alokasi Dana Desa (ADD)">
+                            <option value="Bagi Hasil Pajak &amp; Retribusi Daerah (BHPRD)">
+                            <option value="Bantuan Keuangan Provinsi / Kabupaten">
+                            <option value="Pendapatan Lain-lain">
+                        </datalist>
+                        <datalist id="dl-apb-Belanja">
+                            <option value="Bidang Penyelenggaraan Pemerintahan Desa">
+                            <option value="Bidang Pelaksanaan Pembangunan Desa">
+                            <option value="Bidang Pembinaan Kemasyarakatan Desa">
+                            <option value="Bidang Pemberdayaan Masyarakat Desa">
+                            <option value="Bidang Penanggulangan Bencana, Darurat &amp; Mendesak">
+                        </datalist>
+                        <datalist id="dl-apb-Pembiayaan">
+                            <option value="Penerimaan Pembiayaan - SiLPA Tahun Sebelumnya">
+                            <option value="Penerimaan Pembiayaan - Pencairan Dana Cadangan">
+                            <option value="Pengeluaran Pembiayaan - Penyertaan Modal BUMDes">
+                            <option value="Pengeluaran Pembiayaan - Pembentukan Dana Cadangan">
+                        </datalist>
+                        <div class="row-list" id="list-APBDes"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4C: REALISASI PEMBANGUNAN -->
+                <div class="tab-panel hidden" data-panel="pembangunan">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Sumber Data Realisasi Pembangunan (Spreadsheet PBJ / TPK)</h3>
+                                <p>Terhubung otomatis (Read-Only) ke Spreadsheet kegiatan fisik, pengadaan material, upah tenaga kerja, dan dokumen BAST.</p>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button type="button" class="btn sm" onclick="syncExternalApbdesNow()">🔄 Muat Ulang Live</button>
+                                <button type="button" class="btn p" onclick="saveApbdesSource()">💾 Simpan &amp; Sinkronkan</button>
+                            </div>
+                        </div>
+                        <div class="field" style="margin-bottom:10px">
+                            <label>ID atau URL Spreadsheet Realisasi Pembangunan</label>
+                            <input data-set="pembangunan_external_id" id="inp_pembangunan_external_id" placeholder="1yXt1HcEiGLTSFhRRTpyABJgny9TSAL2iyeXaqdItIoQ">
+                        </div>
+                        <div id="pembExternalStatus" style="font-size:.86rem;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--muted)">
+                            Memeriksa koneksi Spreadsheet pembangunan...
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Pratinjau Proyek Fisik &amp; Dokumen BAST (Read-Only)</h3>
+                                <p>Setiap perubahan kegiatan, pengadaan, upah, atau BAST di Spreadsheet pembangunan otomatis tampil di halaman <code>#pembangunan</code> website.</p>
+                            </div>
+                            <a class="btn sm" href="index.html#pembangunan" target="_blank">🌐 Buka Halaman Pembangunan ↗</a>
+                        </div>
+                        <div class="apb-admin-kpi" id="pembSummaryAdmin"></div>
+                        <div class="apb-pills" id="pembFilterAdmin">
+                            <button type="button" class="apb-pill active" data-pf="Semua" onclick="setPembAdminFilter('Semua')">Semua</button>
+                            <button type="button" class="apb-pill" data-pf="Selesai" onclick="setPembAdminFilter('Selesai')">✅ Selesai (BAST)</button>
+                            <button type="button" class="apb-pill" data-pf="Berjalan" onclick="setPembAdminFilter('Berjalan')">🚧 Berjalan</button>
+                            <button type="button" class="apb-pill" data-pf="Direncanakan" onclick="setPembAdminFilter('Direncanakan')">🗓️ Direncanakan</button>
+                        </div>
+                        <div class="row-list" id="list-Pembangunan"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: LAYANAN, TRANSPARANSI & POTENSI -->
+                <div class="tab-panel hidden" data-panel="konten">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Layanan Desa</h3>
+                                <p>Tautan opsional: #surat-online, #kontak, atau URL eksternal</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('Layanan')">+ Tambah</button>
+                                <button class="btn p" onclick="saveTableData('Layanan')">💾 Simpan Layanan</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-Layanan"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Transparansi Desa</h3>
+                                <p>APBDes, Realisasi Pembangunan, Produk Hukum, dll.</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('Transparansi')">+ Tambah</button>
+                                <button class="btn p" onclick="saveTableData('Transparansi')">💾 Simpan</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-Transparansi"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Potensi Desa</h3>
+                                <p>UMKM, Wisata Desa, Pertanian &amp; SDA</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('Potensi')">+ Tambah</button>
+                                <button class="btn p" onclick="saveTableData('Potensi')">💾 Simpan</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-Potensi"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: BERITA DESA -->
+                <div class="tab-panel hidden" data-panel="berita">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Berita &amp; Agenda Desa</h3>
+                                <p>3 berita teratas otomatis tampil di halaman Beranda</p>
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <button class="btn" onclick="addRow('Berita')">+ Tambah Berita</button>
+                                <button class="btn p" onclick="saveTableData('Berita')">💾 Simpan Berita</button>
+                            </div>
+                        </div>
+                        <div class="row-list" id="list-Berita"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: PESAN WARGA -->
+                <div class="tab-panel hidden" data-panel="pesan">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Kotak Masuk Pesan &amp; Pengaduan Warga</h3>
+                                <p>Pesan yang dikirim melalui form Hubungi Kami di website</p>
+                            </div>
+                            <button class="btn" onclick="loadAdminData()">↻ Segarkan</button>
+                        </div>
+                        <div id="list-Pesan"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 8: KEAMANAN & KONEKSI -->
+                <div class="tab-panel hidden" data-panel="sistem">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Ganti Username &amp; Password Admin</h3>
+                                <p>Disimpan di sheet <code>Pengaturan</code> (<code>admin_username</code> &amp; <code>admin_password</code>)</p>
+                            </div>
+                        </div>
+                        <div class="field"><label>Username Admin Baru</label><input id="newUser" type="text"
+                                placeholder="admin"></div>
+                        <div class="grid-2">
+                            <div class="field"><label>Password Baru</label><input id="newPass" type="password"
+                                    placeholder="Minimal 6 karakter"></div>
+                            <div class="field"><label>Ulangi Password Baru</label><input id="newPass2" type="password"
+                                    placeholder="Ketik ulang password baru"></div>
+                        </div>
+                        <button class="btn p" onclick="changeAdminCreds()">🔐 Simpan Akun Admin</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>Koneksi Backend Google Apps Script</h3>
+                                <p>URL Web App aktif saat ini (juga bisa dipasang permanen di <code>config.js</code>)</p>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>URL Web App GAS</label>
+                            <input id="sysGasUrl" type="url">
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button class="btn p" onclick="updateGasUrl()">Simpan URL Lokal</button>
+                            <button class="btn" onclick="testConnection()">Uji Koneksi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="config.js"></script>
+    <script>
+        var state = {
+            gasUrl: (window.DESA_CONFIG && window.DESA_CONFIG.gasUrl) || localStorage.getItem('desa_gas_url') || '',
+            username: sessionStorage.getItem('desa_admin_user') || '',
+            password: sessionStorage.getItem('desa_admin_pass') || '',
+            data: {
+                pengaturan: {},
+                dusun: [],
+                perangkat: [],
+                bpd: [],
+                layanan: [],
+                transparansi: [],
+                potensi: [],
+                berita: [],
+                pesan: []
+            }
+        };
+
+        var TABLE_FIELDS = {
+            Dusun: [
+                { k: 'ikon', l: 'Ikon', p: '🏛️' },
+                { k: 'nama', l: 'Nama Dusun', p: 'Dusun Krajan 1' },
+                { k: 'deskripsi', l: 'Deskripsi', p: 'Keterangan wilayah dusun', wide: true }
+            ],
+            Perangkat: [
+                { k: 'kategori', l: 'Kategori', type: 'select', opts: ['Kepala Desa', 'Sekretaris Desa', 'Kaur', 'Kasi', 'Kadus'] },
+                { k: 'jabatan', l: 'Jabatan', p: 'Kaur Keuangan' },
+                { k: 'nama', l: 'Nama Pejabat', p: 'Nama lengkap' },
+                { k: 'foto', l: 'Foto', type: 'image' },
+                { k: 'tugas', l: 'Tugas / Keterangan', p: 'Uraian singkat tugas', wide: true }
+            ],
+            BPD: [
+                { k: 'posisi', l: 'Posisi', type: 'select', opts: ['Ketua', 'Wakil Ketua', 'Sekretaris', 'Anggota'] },
+                { k: 'jabatan', l: 'Label Jabatan', p: 'Ketua BPD / Anggota BPD' },
+                { k: 'nama', l: 'Nama', p: 'Nama lengkap' },
+                { k: 'dusun', l: 'Perwakilan Dusun', p: 'Perwakilan Dusun Krajan 1' },
+                { k: 'foto', l: 'Foto', type: 'image' },
+                { k: 'keterangan', l: 'Keterangan (opsional)', p: 'Deskripsi singkat' }
+            ],
+            Layanan: [
+                { k: 'ikon', l: 'Ikon', p: '📄' },
+                { k: 'judul', l: 'Nama Layanan', p: 'Surat Online' },
+                { k: 'tautan', l: 'Tautan (opsional)', p: '#surat-online / #kontak / https://...' },
+                { k: 'deskripsi', l: 'Deskripsi', p: 'Penjelasan layanan', wide: true }
+            ],
+            Transparansi: [
+                { k: 'ikon', l: 'Ikon', p: '📊' },
+                { k: 'judul', l: 'Judul', p: 'APBDes 2026' },
+                { k: 'deskripsi', l: 'Deskripsi', p: 'Penjelasan singkat', wide: true }
+            ],
+            APBDes: [
+                { k: 'tahun', l: 'Tahun', p: '2026' },
+                {
+                    k: 'jenis',
+                    l: 'Jenis APBDes',
+                    type: 'select',
+                    opts: ['Pendapatan', 'Belanja', 'Pembiayaan']
+                },
+                { k: 'bidang', l: 'Bidang / Sumber / Uraian', p: 'Pilih atau ketik nama bidang / sumber', datalist: 'apbdes' },
+                { k: 'anggaran', l: 'Anggaran (Rp)', p: '650000000' },
+                { k: 'realisasi', l: 'Realisasi (Rp)', p: '520000000' },
+                { k: 'keterangan', l: 'Keterangan / Rincian', p: 'Uraian singkat kegiatan atau sumber anggaran', wide: true }
+            ],
+            Potensi: [
+                { k: 'ikon', l: 'Ikon', p: '🛍️' },
+                { k: 'judul', l: 'Judul Potensi', p: 'UMKM & Lapak Desa' },
+                { k: 'deskripsi', l: 'Deskripsi', p: 'Penjelasan singkat', wide: true }
+            ],
+            Berita: [
+                { k: 'tanggal', l: 'Tanggal', type: 'date' },
+                { k: 'judul', l: 'Judul Berita', p: 'Judul berita desa' },
+                { k: 'foto', l: 'Foto Berita', type: 'image', square: true, maxW: 1000 },
+                { k: 'ringkasan', l: 'Ringkasan Berita', p: 'Isi singkat berita', wide: true }
+            ]
+        };
+
+        var KEY_MAP = {
+            Dusun: 'dusun',
+            Perangkat: 'perangkat',
+            BPD: 'bpd',
+            Layanan: 'layanan',
+            Transparansi: 'transparansi',
+            APBDes: 'apbdes',
+            Potensi: 'potensi',
+            Berita: 'berita'
+        };
+
+        // Theme
+        var root = document.documentElement, btnTheme = document.getElementById('btnTheme');
+        function applyTheme(t) {
+            if (t) root.setAttribute('data-theme', t);
+            btnTheme.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+        }
+        applyTheme(localStorage.getItem('tema') || 'light');
+        btnTheme.onclick = function () {
+            var n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('tema', n);
+            applyTheme(n);
+        };
+
+        function toast(msg) {
+            var t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._tm);
+            t._tm = setTimeout(function () { t.classList.remove('show') }, 3000);
+        }
+
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        async function apiPost(payload) {
+            if (!state.gasUrl) throw new Error('URL Web App GAS belum diisi.');
+            var res;
+            try {
+                res = await fetch(state.gasUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (netErr) {
+                throw new Error('Gagal terhubung ke Google Apps Script (Failed to fetch). Pastikan di Apps Script sudah Deploy Versi Baru dengan akses "Siapa saja (Anyone)".');
+            }
+            var json = await res.json();
+            if (!json.ok) throw new Error(json.error || 'Terjadi kesalahan pada server.');
+            return json;
+        }
+
+        // Login
+        document.getElementById('loginGasUrl').value = state.gasUrl;
+        document.getElementById('btnLogin').onclick = doLogin;
+        document.getElementById('loginPass').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') doLogin();
+        });
+        document.getElementById('loginUser').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') document.getElementById('loginPass').focus();
+        });
+
+        async function doLogin() {
+            var url = document.getElementById('loginGasUrl').value.trim();
+            var username = document.getElementById('loginUser').value.trim();
+            var password = document.getElementById('loginPass').value.trim();
+            var errEl = document.getElementById('loginErr');
+            var btn = document.getElementById('btnLogin');
+            errEl.style.display = 'none';
+
+            if (!url) {
+                errEl.textContent = 'URL Web App GAS belum diatur. Buka "Pengaturan URL Web App GAS" di atas.';
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!username || !password) {
+                errEl.textContent = 'Username dan password wajib diisi.';
+                errEl.style.display = 'block';
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Memeriksa...';
+            try {
+                state.gasUrl = url;
+                await apiPost({ action: 'login', username: username, password: password });
+                state.username = username;
+                state.password = password;
+                localStorage.setItem('desa_gas_url', url);
+                sessionStorage.setItem('desa_admin_user', username);
+                sessionStorage.setItem('desa_admin_pass', password);
+                enterDashboard();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Masuk Admin Panel';
+            }
+        }
+
+        function enterDashboard() {
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('appView').classList.remove('hidden');
+            document.getElementById('sysGasUrl').value = state.gasUrl;
+            document.getElementById('newUser').value = state.username;
+            loadAdminData();
+        }
+
+        document.getElementById('btnLogout').onclick = function () {
+            sessionStorage.removeItem('desa_admin_user');
+            sessionStorage.removeItem('desa_admin_pass');
+            state.username = '';
+            state.password = '';
+            location.reload();
+        };
+
+        document.getElementById('btnRefresh').onclick = loadAdminData;
+        document.getElementById('btnMobMenu').onclick = function () {
+            document.getElementById('sidebar').classList.toggle('open');
+        };
+
+        // Tab Navigation
+        document.querySelectorAll('.nav-item').forEach(function (btn) {
+            btn.onclick = function () {
+                var tab = btn.dataset.tab;
+                document.querySelectorAll('.nav-item').forEach(function (x) { x.classList.toggle('active', x === btn) });
+                document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.toggle('hidden', p.dataset.panel !== tab) });
+                document.getElementById('pageTitle').textContent = btn.textContent.replace(/\d+$/, '').trim();
+                document.getElementById('sidebar').classList.remove('open');
+            };
+        });
+
+        async function loadAdminData() {
+            toast('Memuat data dari Spreadsheet...');
+            try {
+                var res = await apiPost({ action: 'getAdminData', username: state.username, password: state.password });
+                if (res.apbdes && res.apbdes.length) {
+                    res.apbdes.forEach(function (r) {
+                        if (!r.jenis || !String(r.jenis).trim()) r.jenis = 'Belanja';
+                    });
+                }
+                state.data = res;
+                fillSettingsForm(res.pengaturan || {});
+                updateApbdesSourceUI();
+                Object.keys(TABLE_FIELDS).forEach(function (t) { renderTable(t) });
+                updateApbdesSummary();
+                renderPembangunanAdmin();
+                renderMessages(res.pesan || []);
+                toast('Data berhasil dimuat ✓');
+            } catch (err) {
+                toast('Gagal memuat: ' + err.message);
+            }
+        }
+
+        var AVATAR_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23dfe8da'/><circle cx='60' cy='46' r='22' fill='%232f7d4f' opacity='.75'/><path d='M22 108c4-22 20-34 38-34s34 12 38 34' fill='%232f7d4f' opacity='.75'/></svg>";
+
+        function fillSettingsForm(map) {
+            document.querySelectorAll('[data-set]').forEach(function (el) {
+                var k = el.dataset.set;
+                el.value = map[k] !== undefined ? map[k] : '';
+            });
+            document.getElementById('prev_logo_url').src = map.logo_url || 'logo-desa-tegalsari.png';
+            document.getElementById('prev_foto_kades').src = map.foto_kades || AVATAR_SVG;
+            renderSlidePreviews();
+            syncPerdesPreview();
+        }
+
+        function syncPerdesPreview() {
+            var inp = document.getElementById('inp_apbdes_perdes_url');
+            var btn = document.getElementById('btnPreviewPerdes');
+            if (!inp || !btn) return;
+            var u = (inp.value || '').trim();
+            if (u) {
+                btn.href = u;
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        }
+
+        async function uploadPerdesPdf(input) {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            if (file.size > 8 * 1024 * 1024) {
+                toast('Ukuran PDF maksimal 8 MB. Untuk file lebih besar, upload manual ke Google Drive lalu tempel tautannya.');
+                input.value = '';
+                return;
+            }
+            toast('Mengupload PDF Perdes ke Google Drive...');
+            try {
+                var dataUrl = await new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onerror = function () { reject(new Error('Gagal membaca file PDF.')); };
+                    reader.onload = function (ev) { resolve(ev.target.result); };
+                    reader.readAsDataURL(file);
+                });
+                var res = await apiPost({
+                    action: 'uploadDocument',
+                    username: state.username,
+                    password: state.password,
+                    filename: file.name,
+                    mimeType: file.type || 'application/pdf',
+                    base64: dataUrl
+                });
+                document.getElementById('inp_apbdes_perdes_url').value = res.url;
+                syncPerdesPreview();
+                toast('PDF Perdes terupload ✓ (klik Simpan Dokumen Perdes untuk menerapkan)');
+            } catch (err) {
+                toast('Gagal upload PDF: ' + err.message);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function compressImage(file, maxW, keepPng) {
+            return new Promise(function (resolve, reject) {
+                var reader = new FileReader();
+                reader.onerror = function () { reject(new Error('Gagal membaca file gambar.')); };
+                reader.onload = function (ev) {
+                    var img = new Image();
+                    img.onerror = function () { reject(new Error('File bukan gambar yang valid.')); };
+                    img.onload = function () {
+                        var w = img.width, h = img.height;
+                        if (w > maxW) {
+                            h = Math.round(h * (maxW / w));
+                            w = maxW;
+                        }
+                        var canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        var isPng = keepPng && file.type === 'image/png';
+                        var mime = isPng ? 'image/png' : 'image/jpeg';
+                        var dataUrl = canvas.toDataURL(mime, 0.82);
+                        resolve({ base64: dataUrl, mimeType: mime, filename: file.name });
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadFileToGas(file, maxW, keepPng) {
+            var comp = await compressImage(file, maxW || 800, !!keepPng);
+            var res = await apiPost({
+                action: 'uploadImage',
+                username: state.username,
+                password: state.password,
+                filename: comp.filename,
+                mimeType: comp.mimeType,
+                base64: comp.base64
+            });
+            return res.url;
+        }
+
+        async function uploadSettingImage(key, input, maxW, keepPng) {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            toast('Mengupload gambar ke Google Drive...');
+            try {
+                var url = await uploadFileToGas(file, maxW, keepPng);
+                document.getElementById('inp_' + key).value = url;
+                document.getElementById('prev_' + key).src = url;
+                toast('Gambar terupload ✓ (klik Simpan Pengaturan untuk menerapkan)');
+            } catch (err) {
+                toast('Gagal upload: ' + err.message);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function clearSettingImage(key) {
+            document.getElementById('inp_' + key).value = '';
+            document.getElementById('prev_' + key).src = AVATAR_SVG;
+            toast('Foto dikosongkan (klik Simpan untuk menerapkan)');
+        }
+
+        function getSlideUrls() {
+            var raw = document.getElementById('inp_hero_slides').value || '';
+            return raw.split(/\r?\n/).map(function (x) { return x.trim() }).filter(Boolean);
+        }
+
+        function setSlideUrls(urls) {
+            document.getElementById('inp_hero_slides').value = urls.join('\n');
+            renderSlidePreviews();
+        }
+
+        function renderSlidePreviews() {
+            var grid = document.getElementById('slidePreviewGrid');
+            var urls = getSlideUrls();
+            if (!urls.length) {
+                grid.innerHTML = '<p style="color:var(--muted);font-size:.85rem;margin:0">Belum ada gambar slide. Klik "+ Upload Gambar Slide".</p>';
+                return;
+            }
+            grid.innerHTML = urls.map(function (u, idx) {
+                return '<div class="slide-thumb"><img src="' + esc(u) + '" alt="Slide ' + (idx + 1) + '">' +
+                    '<button type="button" title="Hapus slide" onclick="removeSlide(' + idx + ')">×</button></div>';
+            }).join('');
+        }
+
+        function removeSlide(idx) {
+            var urls = getSlideUrls();
+            urls.splice(idx, 1);
+            setSlideUrls(urls);
+        }
+
+        async function uploadSlideImages(input) {
+            var files = Array.from(input.files || []);
+            if (!files.length) return;
+            var urls = getSlideUrls();
+            try {
+                for (var i = 0; i < files.length; i++) {
+                    toast('Mengupload slide ' + (i + 1) + '/' + files.length + '...');
+                    var url = await uploadFileToGas(files[i], 1600, false);
+                    urls.push(url);
+                }
+                setSlideUrls(urls);
+                toast('Slide berhasil diupload ✓ (klik Simpan Pengaturan)');
+            } catch (err) {
+                toast('Gagal upload slide: ' + err.message);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        async function uploadRowImage(tableName, idx, field, input, maxW) {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            toast('Mengupload foto...');
+            try {
+                var url = await uploadFileToGas(file, maxW || 600, false);
+                updateCell(tableName, idx, field, url);
+                renderTable(tableName);
+                toast('Foto terupload ✓ (klik Simpan ' + tableName + ')');
+            } catch (err) {
+                toast('Gagal upload foto: ' + err.message);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        async function saveSettingsForm() {
+            var settings = {};
+            document.querySelectorAll('[data-set]').forEach(function (el) {
+                settings[el.dataset.set] = el.value;
+            });
+            try {
+                toast('Menyimpan pengaturan...');
+                await apiPost({ action: 'saveSettings', username: state.username, password: state.password, settings: settings });
+                toast('Pengaturan tersimpan ke Spreadsheet ✓');
+            } catch (err) {
+                toast('Gagal menyimpan: ' + err.message);
+            }
+        }
+
+        var apbdesAdminFilter = 'Semua';
+        function isApbdesExternal() {
+            return !!(state.data && state.data.apbdes_meta && state.data.apbdes_meta.source === 'external');
+        }
+        function updateApbdesSourceUI() {
+            var meta = (state.data && state.data.apbdes_meta) || { source: 'local' };
+            var stEl = document.getElementById('apbExternalStatus');
+            var actEl = document.getElementById('apbManualActions');
+            var ttlEl = document.getElementById('apbListCardTitle');
+            var dscEl = document.getElementById('apbListCardDesc');
+            if (meta.source === 'external') {
+                if (stEl) {
+                    stEl.style.borderColor = 'var(--primary)';
+                    stEl.innerHTML = '<strong style="color:var(--primary)">🟢 Terhubung Otomatis (Read-Only)</strong> ke Spreadsheet <strong>' +
+                        esc(meta.title || meta.externalId) + '</strong> • Tahun <strong>' + esc(meta.year || '-') + '</strong> • ' +
+                        esc(meta.kegiatanCount || 0) + ' kegiatan • ' + esc(meta.belanjaTxCount || 0) + ' SPP belanja • ' +
+                        esc(meta.masukTxCount || 0) + ' kas masuk' + (meta.syncedAt ? ' • Sinkron: ' + esc(meta.syncedAt) : '');
+                }
+                if (actEl) actEl.style.display = 'none';
+                if (ttlEl) ttlEl.textContent = 'Pratinjau Data APBDes Live (Read-Only)';
+                if (dscEl) dscEl.textContent = 'Data di bawah ditarik otomatis dari Spreadsheet Kaur Keuangan. Untuk mengubah angka, cukup edit di Spreadsheet Keuangan lalu klik "Muat Ulang Live".';
+            } else {
+                if (stEl) {
+                    stEl.style.borderColor = meta.error ? '#d97706' : 'var(--line)';
+                    stEl.innerHTML = meta.error
+                        ? '<strong style="color:#d97706">⚠️ Mode Fallback Lokal:</strong> ' + esc(meta.error)
+                        : '<strong>📝 Mode Input Manual (Sheet Lokal APBDes)</strong> — Masukkan ID Spreadsheet Keuangan di atas jika ingin menarik data otomatis.';
+                }
+                if (actEl) actEl.style.display = 'flex';
+                if (ttlEl) ttlEl.textContent = 'Rincian APBDes (Pendapatan, Belanja & Pembiayaan)';
+                if (dscEl) dscEl.textContent = 'Isi nominal dalam angka Rupiah tanpa titik (contoh: 650000000). Data otomatis dikelompokkan per Tahun & Jenis.';
+            }
+        }
+        async function saveApbdesSource() {
+            await saveSettingsForm();
+            await loadAdminData();
+        }
+        async function syncExternalApbdesNow() {
+            try {
+                toast('Menyinkronkan data terbaru dari Spreadsheet Keuangan...');
+                await apiPost({ action: 'clearCache', username: state.username, password: state.password });
+                await loadAdminData();
+            } catch (err) {
+                toast('Gagal sinkronisasi: ' + err.message);
+            }
+        }
+        function setApbdesFilter(f) {
+            apbdesAdminFilter = f || 'Semua';
+            document.querySelectorAll('#apbdesFilterBar .apb-pill').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.apbFilter === apbdesAdminFilter);
+            });
+            renderTable('APBDes');
+        }
+
+        function renderTable(tableName) {
+            var key = KEY_MAP[tableName];
+            var rows = state.data[key] || [];
+            var fields = TABLE_FIELDS[tableName];
+            var box = document.getElementById('list-' + tableName);
+            if (!box) return;
+
+            var entries = rows.map(function (row, idx) { return { row: row, idx: idx }; });
+            if (tableName === 'APBDes' && apbdesAdminFilter !== 'Semua') {
+                entries = entries.filter(function (e) {
+                    return (e.row.jenis || 'Belanja') === apbdesAdminFilter;
+                });
+            }
+
+            if (entries.length === 0) {
+                box.innerHTML = '<p style="color:var(--muted);margin:0">Belum ada data' +
+                    (tableName === 'APBDes' && apbdesAdminFilter !== 'Semua' ? ' untuk kategori ' + esc(apbdesAdminFilter) : '') +
+                    '.</p>';
+                return;
+            }
+
+            if (tableName === 'APBDes' && isApbdesExternal()) {
+                box.innerHTML = entries.map(function (entry) {
+                    var r = entry.row;
+                    var j = r.jenis || 'Belanja';
+                    var a = parseRpNum(r.anggaran);
+                    var re = parseRpNum(r.realisasi);
+                    var pct = a > 0 ? Math.min(100, Math.round((re / a) * 1000) / 10) : 0;
+                    var rCnt = (r.rincian && r.rincian.length) ? r.rincian.length : 0;
+                    return '<div class="row-item">' +
+                        '<div class="row-item-head"><span><strong>' + esc(r.bidang) + '</strong>' +
+                        '<span class="jenis-badge ' + esc(j) + '">' + esc(j) + '</span></span>' +
+                        '<span style="font-weight:800;color:var(--primary)">' + pct + '%</span></div>' +
+                        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;font-size:.86rem;margin-bottom:6px">' +
+                        '<div><span style="color:var(--muted)">Pagu:</span> <strong>' + fmtRpAdmin(a) + '</strong></div>' +
+                        '<div><span style="color:var(--muted)">Realisasi:</span> <strong style="color:var(--primary)">' + fmtRpAdmin(re) + '</strong></div>' +
+                        '<div><span style="color:var(--muted)">Tahun:</span> <strong>' + esc(r.tahun) + '</strong>' + (rCnt ? ' • ' + rCnt + ' rincian' : '') + '</div></div>' +
+                        (r.keterangan ? '<div style="font-size:.82rem;color:var(--muted)">' + esc(r.keterangan) + '</div>' : '') +
+                        '</div>';
+                }).join('');
+                return;
+            }
+
+            box.innerHTML = entries.map(function (entry) {
+                var row = entry.row;
+                var idx = entry.idx;
+                var rowJenis = row.jenis || 'Belanja';
+                var inputs = fields.map(function (f) {
+                    var val = row[f.k] || '';
+                    if (tableName === 'APBDes' && f.k === 'jenis' && !val) val = 'Belanja';
+                    var style = f.wide ? 'grid-column:1 / -1' : '';
+                    if (f.type === 'date') {
+                        var dVal = /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : '';
+                        return '<div style="' + style + '"><label style="font-size:.78rem;color:var(--muted)">' + f.l + '</label>' +
+                            '<input type="date" value="' + esc(dVal) + '" onchange="updateCell(\'' + tableName + '\',' + idx + ',\'' + f.k + '\',this.value)"></div>';
+                    }
+                    if (f.type === 'image') {
+                        var fid = 'up_' + tableName + '_' + idx + '_' + f.k;
+                        var prevCls = f.square ? 'upload-preview' : 'upload-preview round';
+                        var mW = f.maxW || 600;
+                        return '<div style="' + style + '"><label style="font-size:.78rem;color:var(--muted)">' + f.l + '</label>' +
+                            '<div class="upload-box">' +
+                            '<img class="' + prevCls + '" src="' + esc(val || AVATAR_SVG) + '" alt="Foto">' +
+                            '<input type="file" id="' + fid + '" accept="image/*" class="hidden" onchange="uploadRowImage(\'' + tableName + '\',' + idx + ',\'' + f.k + '\',this,' + mW + ')">' +
+                            '<button type="button" class="btn sm" onclick="document.getElementById(\'' + fid + '\').click()">📤 Upload</button>' +
+                            (val ? '<button type="button" class="btn sm d" onclick="updateCell(\'' + tableName + '\',' + idx + ',\'' + f.k + '\',\'\');renderTable(\'' + tableName + '\')">×</button>' : '') +
+                            '</div></div>';
+                    }
+                    if (f.type === 'select') {
+                        var opts = f.opts.map(function (o) {
+                            return '<option value="' + esc(o) + '"' + (val === o ? ' selected' : '') + '>' + esc(o) + '</option>';
+                        }).join('');
+                        return '<div style="' + style + '"><label style="font-size:.78rem;color:var(--muted)">' + f.l + '</label>' +
+                            '<select onchange="updateCell(\'' + tableName + '\',' + idx + ',\'' + f.k + '\',this.value)">' + opts + '</select></div>';
+                    }
+                    var listAttr = (f.datalist === 'apbdes') ? ' list="dl-apb-' + esc(rowJenis) + '"' : '';
+                    return '<div style="' + style + '"><label style="font-size:.78rem;color:var(--muted)">' + f.l + '</label>' +
+                        '<input' + listAttr + ' value="' + esc(val) + '" placeholder="' + esc(f.p || '') + '" oninput="updateCell(\'' + tableName + '\',' + idx + ',\'' + f.k + '\',this.value)"></div>';
+                }).join('');
+
+                var badgeHtml = tableName === 'APBDes'
+                    ? '<span class="jenis-badge ' + esc(rowJenis) + '">' + esc(rowJenis) + '</span>'
+                    : '';
+
+                return '<div class="row-item">' +
+                    '<div class="row-item-head"><span>#' + (idx + 1) + badgeHtml + '</span>' +
+                    '<button class="btn sm d" onclick="removeRow(\'' + tableName + '\',' + idx + ')">Hapus</button></div>' +
+                    '<div class="row-grid">' + inputs + '</div></div>';
+            }).join('');
+        }
+
+        var pembAdminFilter = 'Semua';
+        function setPembAdminFilter(f) {
+            pembAdminFilter = f || 'Semua';
+            document.querySelectorAll('#pembFilterAdmin .apb-pill').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.pf === pembAdminFilter);
+            });
+            renderPembangunanAdmin();
+        }
+        function renderPembangunanAdmin() {
+            var meta = (state.data && state.data.pembangunan_meta) || {};
+            var rows = (state.data && state.data.pembangunan) || [];
+            var stEl = document.getElementById('pembExternalStatus');
+            var sumEl = document.getElementById('pembSummaryAdmin');
+            var box = document.getElementById('list-Pembangunan');
+            if (!box) return;
+
+            if (stEl) {
+                if (meta.source === 'external') {
+                    stEl.style.borderColor = 'var(--primary)';
+                    stEl.innerHTML = '<strong style="color:var(--primary)">🟢 Terhubung Otomatis (Read-Only)</strong> ke Spreadsheet <strong>' +
+                        esc(meta.title || meta.externalId) + '</strong> • ' + esc(meta.totalProyek || rows.length) + ' paket proyek • ' +
+                        esc(meta.totalBast || 0) + ' BAST • ' + esc(meta.totalPekerja || 0) + ' tenaga kerja lokal' +
+                        (meta.syncedAt ? ' • Sinkron: ' + esc(meta.syncedAt) : '');
+                } else {
+                    stEl.style.borderColor = meta.error ? '#d97706' : 'var(--line)';
+                    stEl.innerHTML = meta.error
+                        ? '<strong style="color:#d97706">⚠️ Gagal terhubung:</strong> ' + esc(meta.error)
+                        : 'Masukkan ID Spreadsheet Realisasi Pembangunan di atas lalu klik Simpan & Sinkronkan.';
+                }
+            }
+
+            var totPagu = 0, totReal = 0, totBrg = 0, totUpah = 0, selesai = 0;
+            rows.forEach(function (r) {
+                totPagu += parseRpNum(r.pagu);
+                totReal += parseRpNum(r.realisasi);
+                totBrg += parseRpNum(r.barang);
+                totUpah += parseRpNum(r.upah);
+                if (r.status === 'Selesai') selesai++;
+            });
+            var pct = totPagu > 0 ? Math.round((totReal / totPagu) * 1000) / 10 : 0;
+            if (sumEl) {
+                sumEl.innerHTML =
+                    '<div class="apb-kpi-box"><small>🏗️ Total Paket Fisik</small><strong>' + rows.length + ' Paket</strong><span>' + selesai + ' Selesai (BAST) • ' + (rows.length - selesai) + ' Lainnya</span></div>' +
+                    '<div class="apb-kpi-box"><small>💰 Total Pagu</small><strong>' + fmtRpAdmin(totPagu) + '</strong><span>Realisasi: ' + fmtRpAdmin(totReal) + ' (' + pct + '%)</span></div>' +
+                    '<div class="apb-kpi-box"><small>🧱 Material / Barang</small><strong>' + fmtRpAdmin(totBrg) + '</strong><span>Pengadaan penyedia</span></div>' +
+                    '<div class="apb-kpi-box"><small>👷 Upah Warga (PKTD)</small><strong>' + fmtRpAdmin(totUpah) + '</strong><span>' + (meta.totalPekerja || 0) + ' tenaga kerja lokal</span></div>';
+            }
+
+            var filtered = pembAdminFilter === 'Semua'
+                ? rows
+                : rows.filter(function (r) { return r.status === pembAdminFilter; });
+
+            if (!filtered.length) {
+                box.innerHTML = '<p style="color:var(--muted);margin:0">Belum ada data proyek untuk filter ini.</p>';
+                return;
+            }
+            box.innerHTML = filtered.map(function (r) {
+                var p = parseRpNum(r.pagu), re = parseRpNum(r.realisasi);
+                var pc = p > 0 ? Math.min(100, Math.round((re / p) * 100)) : 0;
+                var bCls = r.status === 'Selesai' ? 'Pendapatan' : (r.status === 'Berjalan' ? 'Belanja' : 'Pembiayaan');
+                var bastLinks = (r.basts || []).filter(function (b) { return b.pdf; }).map(function (b, idx) {
+                    return '<a class="btn sm" href="' + esc(b.pdf) + '" target="_blank" rel="noopener">📄 BAST ' + esc(b.j || (idx + 1)) + '</a>';
+                }).join(' ');
+                return '<div class="row-item">' +
+                    '<div class="row-item-head"><span><strong>' + esc(r.kode ? (r.kode + ' • ') : '') + esc(r.nama) + '</strong>' +
+                    '<span class="jenis-badge ' + bCls + '">' + esc(r.status) + '</span></span>' +
+                    '<span style="font-weight:800;color:var(--primary)">' + pc + '%</span></div>' +
+                    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:.85rem;margin-bottom:6px">' +
+                    '<div><span style="color:var(--muted)">Pagu:</span> <strong>' + fmtRpAdmin(p) + '</strong></div>' +
+                    '<div><span style="color:var(--muted)">Material:</span> <strong>' + fmtRpAdmin(r.barang) + '</strong></div>' +
+                    '<div><span style="color:var(--muted)">Upah Warga:</span> <strong>' + fmtRpAdmin(r.upah) + '</strong></div>' +
+                    '<div><span style="color:var(--muted)">Sumber:</span> <strong>' + esc(r.sumber || '-') + '</strong></div></div>' +
+                    (bastLinks ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' + bastLinks + '</div>' : '') +
+                    '</div>';
+            }).join('');
+        }
+
+        function updateCell(tableName, idx, field, value) {
+            var key = KEY_MAP[tableName];
+            if (state.data[key] && state.data[key][idx]) {
+                state.data[key][idx][field] = value;
+                if (tableName === 'APBDes') {
+                    updateApbdesSummary();
+                    if (field === 'jenis') renderTable('APBDes');
+                }
+            }
+        }
+
+        function parseRpNum(v) {
+            if (typeof v === 'number') return isNaN(v) ? 0 : v;
+            var s = String(v || '0').trim();
+            if (!s) return 0;
+            if (s.indexOf(',') !== -1) {
+                s = s.replace(/\./g, '').replace(',', '.');
+            } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+                s = s.replace(/\./g, '');
+            }
+            var n = parseFloat(s.replace(/[^\d.-]/g, ''));
+            return isNaN(n) ? 0 : n;
+        }
+
+        function fmtRpAdmin(v) {
+            var n = parseRpNum(v);
+            var hasDec = Math.abs(n - Math.round(n)) > 0.005;
+            return (n < 0 ? '- ' : '') + 'Rp ' + Math.abs(n).toLocaleString('id-ID', {
+                minimumFractionDigits: hasDec ? 2 : 0,
+                maximumFractionDigits: hasDec ? 2 : 0
+            });
+        }
+
+        function updateApbdesSummary() {
+            var el = document.getElementById('apbdesSummary');
+            if (!el) return;
+            var allRows = state.data.apbdes || [];
+            var years = allRows.map(function (r) { return String(r.tahun || '').trim(); }).filter(Boolean);
+            var latestYr = years.length ? years.sort().reverse()[0] : '';
+            var rows = latestYr ? allRows.filter(function (r) { return String(r.tahun || '').trim() === latestYr; }) : allRows;
+
+            var penA = 0, penR = 0, belA = 0, belR = 0, pemInR = 0, pemOutR = 0;
+            rows.forEach(function (r) {
+                var j = (r.jenis || 'Belanja').trim();
+                var a = parseRpNum(r.anggaran);
+                var re = parseRpNum(r.realisasi);
+                if (j === 'Pendapatan') {
+                    penA += a; penR += re;
+                } else if (j === 'Pembiayaan') {
+                    if (/pengeluaran|modal|pembentukan/i.test(r.bidang || '') && !/penerimaan|pencairan|silpa/i.test(r.bidang || '')) {
+                        pemOutR += re;
+                    } else {
+                        pemInR += re;
+                    }
+                } else {
+                    belA += a; belR += re;
+                }
+            });
+            var pemNettoR = pemInR - pemOutR;
+            var kasCair = penR + pemNettoR;
+            var sisaKas = kasCair - belR;
+            var serapanKas = kasCair > 0 ? Math.round((belR / kasCair) * 1000) / 10 : 0;
+            var serapanStr = (serapanKas % 1 === 0 ? String(serapanKas) : serapanKas.toFixed(1).replace('.', ',')) + '%';
+            var yrTag = latestYr ? ' (' + latestYr + ')' : '';
+            var sisaColor = sisaKas >= 0 ? 'var(--primary)' : '#d97706';
+
+            el.innerHTML =
+                '<div class="apb-kpi-box"><small>💰 Kas Sudah Cair' + yrTag + '</small><strong>' + fmtRpAdmin(kasCair) + '</strong><span>Pendapatan + Pembiayaan Netto</span></div>' +
+                '<div class="apb-kpi-box"><small>📊 Belanja Riil' + yrTag + '</small><strong>' + fmtRpAdmin(belR) + '</strong><span>Dari Pagu ' + fmtRpAdmin(belA) + '</span></div>' +
+                '<div class="apb-kpi-box"><small>📈 Serapan Belanja</small><strong style="color:var(--primary)">' + serapanStr + '</strong><span>Belanja Riil ÷ Kas Cair</span></div>' +
+                '<div class="apb-kpi-box"><small>💵 Sisa Kas Desa</small><strong style="color:' + sisaColor + '">' + fmtRpAdmin(sisaKas) + '</strong><span>Kas Cair − Belanja Riil</span></div>';
+        }
+
+        function addApbdesRow(jenis) {
+            if (!state.data.apbdes) state.data.apbdes = [];
+            var years = state.data.apbdes.map(function (r) { return String(r.tahun || '').trim(); }).filter(Boolean);
+            var latestYear = years.length ? years.sort().reverse()[0] : String(new Date().getFullYear());
+            state.data.apbdes.push({
+                id: String(Date.now()),
+                tahun: latestYear,
+                jenis: jenis || 'Belanja',
+                bidang: '',
+                anggaran: '0',
+                realisasi: '0',
+                keterangan: ''
+            });
+            if (apbdesAdminFilter !== 'Semua' && apbdesAdminFilter !== jenis) {
+                setApbdesFilter(jenis);
+            } else {
+                renderTable('APBDes');
+            }
+            updateApbdesSummary();
+        }
+
+        function seedApbdesExtras() {
+            if (!state.data.apbdes) state.data.apbdes = [];
+            var rows = state.data.apbdes;
+            var years = rows.map(function (r) { return String(r.tahun || '').trim(); }).filter(Boolean);
+            var yr = years.length ? years.sort().reverse()[0] : '2026';
+            var hasPen = rows.some(function (r) { return (r.jenis || 'Belanja') === 'Pendapatan'; });
+            var hasPem = rows.some(function (r) { return (r.jenis || 'Belanja') === 'Pembiayaan'; });
+            if (hasPen && hasPem) {
+                toast('Data Pendapatan & Pembiayaan sudah ada.');
+                return;
+            }
+            var now = Date.now();
+            if (!hasPen) {
+                var penSeed = [
+                    { id: String(now + 1), tahun: yr, jenis: 'Pendapatan', bidang: 'Pendapatan Asli Desa (PADes)', anggaran: '120000000', realisasi: '95000000', keterangan: 'Hasil usaha BUMDes, sewa tanah kas desa, dan swadaya masyarakat.' },
+                    { id: String(now + 2), tahun: yr, jenis: 'Pendapatan', bidang: 'Dana Desa (DD)', anggaran: '1180000000', realisasi: '980000000', keterangan: 'Dana transfer APBN untuk pembangunan, pemberdayaan, dan BLT Dana Desa.' },
+                    { id: String(now + 3), tahun: yr, jenis: 'Pendapatan', bidang: 'Alokasi Dana Desa (ADD)', anggaran: '720000000', realisasi: '590000000', keterangan: 'Dana transfer APBD Kabupaten Banyuwangi untuk operasional pemerintahan desa.' },
+                    { id: String(now + 4), tahun: yr, jenis: 'Pendapatan', bidang: 'Bagi Hasil Pajak & Retribusi Daerah (BHPRD)', anggaran: '140000000', realisasi: '110000000', keterangan: 'Bagian dari hasil pajak dan retribusi daerah Kabupaten Banyuwangi.' },
+                    { id: String(now + 5), tahun: yr, jenis: 'Pendapatan', bidang: 'Bantuan Keuangan Provinsi / Kabupaten', anggaran: '100000000', realisasi: '80000000', keterangan: 'Bantuan keuangan khusus untuk penguatan infrastruktur dan kelembagaan desa.' }
+                ];
+                state.data.apbdes = penSeed.concat(state.data.apbdes);
+            }
+            if (!hasPem) {
+                state.data.apbdes.push(
+                    { id: String(now + 6), tahun: yr, jenis: 'Pembiayaan', bidang: 'Penerimaan Pembiayaan - SiLPA Tahun Sebelumnya', anggaran: '120000000', realisasi: '120000000', keterangan: 'Sisa Lebih Perhitungan Anggaran (SiLPA) tahun anggaran sebelumnya.' },
+                    { id: String(now + 7), tahun: yr, jenis: 'Pembiayaan', bidang: 'Pengeluaran Pembiayaan - Penyertaan Modal BUMDes', anggaran: '70000000', realisasi: '70000000', keterangan: 'Penguatan permodalan unit usaha BUMDes Desa Tegalsari.' }
+                );
+            }
+            setApbdesFilter('Semua');
+            updateApbdesSummary();
+            toast('Contoh Pendapatan & Pembiayaan ditambahkan ✓ (klik Simpan APBDes untuk menyimpan)');
+        }
+
+        function addRow(tableName) {
+            var key = KEY_MAP[tableName];
+            if (!state.data[key]) state.data[key] = [];
+            var obj = { id: String(Date.now()) };
+            TABLE_FIELDS[tableName].forEach(function (f) {
+                if (f.type === 'select') obj[f.k] = f.opts[0];
+                else if (f.type === 'date') obj[f.k] = new Date().toISOString().slice(0, 10);
+                else obj[f.k] = '';
+            });
+            state.data[key].push(obj);
+            renderTable(tableName);
+        }
+
+        function removeRow(tableName, idx) {
+            var key = KEY_MAP[tableName];
+            state.data[key].splice(idx, 1);
+            renderTable(tableName);
+            if (tableName === 'APBDes') updateApbdesSummary();
+        }
+
+        async function saveTableData(tableName) {
+            var key = KEY_MAP[tableName];
+            try {
+                toast('Menyimpan ' + tableName + '...');
+                await apiPost({ action: 'saveTable', username: state.username, password: state.password, table: tableName, rows: state.data[key] || [] });
+                toast('Data ' + tableName + ' tersimpan ✓');
+            } catch (err) {
+                toast('Gagal menyimpan: ' + err.message);
+            }
+        }
+
+        function renderMessages(list) {
+            var box = document.getElementById('list-Pesan');
+            var badge = document.getElementById('badgePesan');
+            var baruCount = list.filter(function (m) { return m.status === 'Baru' }).length;
+            badge.textContent = baruCount;
+            badge.classList.toggle('hidden', baruCount === 0);
+
+            if (list.length === 0) {
+                box.innerHTML = '<p style="color:var(--muted);margin:0">Belum ada pesan atau pengaduan warga yang masuk.</p>';
+                return;
+            }
+
+            box.innerHTML = list.map(function (m) {
+                return '<div class="msg-item">' +
+                    '<div class="msg-meta"><div><strong>' + esc(m.nama) + '</strong> • ' + esc(m.email || '-') + ' • ' + esc(m.waktu) + '</div>' +
+                    '<span class="status-pill ' + esc(m.status) + '">' + esc(m.status || 'Baru') + '</span></div>' +
+                    '<p style="margin:0 0 12px">' + esc(m.pesan) + '</p>' +
+                    '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+                    '<button class="btn sm" onclick="setMsgStatus(\'' + esc(m.id) + '\',\'Diproses\')">Tandai Diproses</button>' +
+                    '<button class="btn sm p" onclick="setMsgStatus(\'' + esc(m.id) + '\',\'Selesai\')">Tandai Selesai</button>' +
+                    '<button class="btn sm d" onclick="delMsg(\'' + esc(m.id) + '\')">Hapus</button></div></div>';
+            }).join('');
+        }
+
+        async function setMsgStatus(id, status) {
+            try {
+                await apiPost({ action: 'updateMessageStatus', username: state.username, password: state.password, id: id, status: status });
+                toast('Status pesan diubah menjadi ' + status);
+                loadAdminData();
+            } catch (err) {
+                toast('Gagal: ' + err.message);
+            }
+        }
+
+        async function delMsg(id) {
+            if (!confirm('Hapus pesan ini dari Spreadsheet?')) return;
+            try {
+                await apiPost({ action: 'deleteMessage', username: state.username, password: state.password, id: id });
+                toast('Pesan dihapus ✓');
+                loadAdminData();
+            } catch (err) {
+                toast('Gagal: ' + err.message);
+            }
+        }
+
+        async function changeAdminCreds() {
+            var u = document.getElementById('newUser').value.trim();
+            var p1 = document.getElementById('newPass').value.trim();
+            var p2 = document.getElementById('newPass2').value.trim();
+            if (!u) return toast('Username tidak boleh kosong.');
+            if (p1 && p1.length < 6) return toast('Password minimal 6 karakter.');
+            if (p1 !== p2) return toast('Konfirmasi password tidak cocok.');
+            var updates = { admin_username: u };
+            if (p1) updates.admin_password = p1;
+            try {
+                await apiPost({ action: 'saveSettings', username: state.username, password: state.password, settings: updates });
+                state.username = u;
+                sessionStorage.setItem('desa_admin_user', u);
+                if (p1) {
+                    state.password = p1;
+                    sessionStorage.setItem('desa_admin_pass', p1);
+                }
+                document.getElementById('newPass').value = '';
+                document.getElementById('newPass2').value = '';
+                toast('Username & password admin berhasil diperbarui ✓');
+            } catch (err) {
+                toast('Gagal: ' + err.message);
+            }
+        }
+
+        function updateGasUrl() {
+            var u = document.getElementById('sysGasUrl').value.trim();
+            if (!u) return toast('URL tidak boleh kosong.');
+            state.gasUrl = u;
+            localStorage.setItem('desa_gas_url', u);
+            toast('URL GAS lokal diperbarui ✓');
+        }
+
+        async function testConnection() {
+            try {
+                var r = await fetch(state.gasUrl + '?action=ping', { redirect: 'follow' });
+                var j = await r.json();
+                toast(j.ok ? 'Koneksi aktif: ' + j.message : 'Gagal terhubung');
+            } catch (err) {
+                toast('Gagal terhubung: ' + err.message);
+            }
+        }
+
+        // Auto-enter jika sesi masih tersimpan
+        if (state.gasUrl && state.username && state.password) {
+            enterDashboard();
+        }
+    </script>
+</body>
+
+</html>
