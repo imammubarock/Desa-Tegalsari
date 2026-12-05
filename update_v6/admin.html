@@ -1996,6 +1996,7 @@
 
             <div class="nav-group">Konten &amp; Layanan</div>
             <button class="nav-item" data-tab="konten">📋 Layanan &amp; Potensi</button>
+            <button class="nav-item" data-tab="umkm">🛍️ UMKM &amp; Lapak Desa</button>
             <button class="nav-item" data-tab="berita">📰 Berita Desa</button>
             <button class="nav-item" data-tab="agenda">📅 Agenda Kegiatan</button>
             <button class="nav-item" data-tab="pesan">
@@ -2557,6 +2558,25 @@
                     </div>
                 </div>
 
+                <!-- TAB 5B: UMKM & LAPAK DESA (ONLINE SHOP) -->
+                <div class="tab-panel hidden" data-panel="umkm">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h3>🛍️ Kelola Produk UMKM &amp; Lapak Desa</h3>
+                                <p>Produk yang disimpan otomatis tampil di halaman toko online <code>#umkm</code> dengan tampilan ala Shopee dan tombol pesan WhatsApp langsung ke penjual.</p>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <a class="btn sm" href="index.html#umkm" target="_blank">🌐 Lihat Lapak UMKM ↗</a>
+                                <button class="btn" onclick="addRow('UMKM')">+ Tambah Produk</button>
+                                <button class="btn p" onclick="saveTableData('UMKM')">💾 Simpan Produk</button>
+                            </div>
+                        </div>
+                        <div class="apb-admin-kpi" id="umkmAdminSummary" style="margin-bottom:14px"></div>
+                        <div class="row-list" id="list-UMKM"></div>
+                    </div>
+                </div>
+
                 <!-- TAB 6: BERITA DESA -->
                 <div class="tab-panel hidden" data-panel="berita">
                     <div class="card">
@@ -2734,6 +2754,7 @@
                 layanan: [],
                 transparansi: [],
                 potensi: [],
+                umkm: [],
                 berita: [],
                 pesan: []
             }
@@ -2805,6 +2826,22 @@
                 { k: 'judul', l: 'Judul Potensi', p: 'UMKM & Lapak Desa' },
                 { k: 'deskripsi', l: 'Deskripsi', p: 'Penjelasan singkat', wide: true }
             ],
+            UMKM: [
+                { k: 'nama', l: 'Nama Produk UMKM', p: 'Contoh: Keripik Pisang Cokelat 250g', wide: true },
+                { k: 'kategori', l: 'Kategori', type: 'select', opts: ['Kuliner', 'Hasil Tani', 'Minuman', 'Kerajinan', 'Fashion', 'Tanaman', 'Jasa'] },
+                { k: 'badge', l: 'Label / Badge', type: 'select', opts: ['', 'Star+', 'Laris', 'BUMDes', 'Halal', 'Baru'] },
+                { k: 'harga', l: 'Harga Jual (Rp)', p: '25000' },
+                { k: 'harga_coret', l: 'Harga Coret / Promo (Opsional)', p: '32000' },
+                { k: 'satuan', l: 'Satuan / Kemasan', p: 'Pouch 250g / Kg / Pcs' },
+                { k: 'stok', l: 'Stok Tersedia', p: '50' },
+                { k: 'toko', l: 'Nama Toko / Lapak', p: 'Contoh: Dapur Bu Sari' },
+                { k: 'dusun', l: 'Lokasi Dusun', p: 'Dusun Krajan 1' },
+                { k: 'wa', l: 'No. WhatsApp Penjual', p: '6281234567890' },
+                { k: 'rating', l: 'Rating (1.0–5.0)', p: '4.9' },
+                { k: 'terjual', l: 'Jumlah Terjual', p: '120' },
+                { k: 'foto', l: 'Foto Produk (Persegi 1:1)', type: 'image', square: true, maxW: 800, wide: true },
+                { k: 'deskripsi', l: 'Deskripsi Produk', p: 'Jelaskan keunggulan, komposisi, ukuran, dan info pengiriman COD desa...', type: 'textarea', rows: 2, wide: true }
+            ],
             Berita: [
                 { k: 'tanggal', l: 'Tanggal', type: 'date' },
                 { k: 'judul', l: 'Judul Berita', p: 'Judul berita desa' },
@@ -2844,6 +2881,7 @@
             ProdukHukum: 'produk_hukum',
             APBDes: 'apbdes',
             Potensi: 'potensi',
+            UMKM: 'umkm',
             Berita: 'berita',
             Agenda: 'agenda',
             Users: 'users'
@@ -3029,7 +3067,8 @@
 
             var ACTION_LABELS = {
                 login: 'Memverifikasi akun...',
-                getAdminData: 'Memuat data Spreadsheet...',
+                getAdminData: 'Memuat data Admin...',
+                getExternalData: 'Menyinkronkan APBDes & Pembangunan...',
                 saveSettings: 'Menyimpan pengaturan...',
                 saveTable: 'Menyimpan data...',
                 uploadImage: 'Mengupload gambar...',
@@ -3050,10 +3089,12 @@
                 if (pillTxt) pillTxt.textContent = label || 'Memproses...';
                 if (topEl) topEl.classList.add('show');
                 if (pillEl) pillEl.classList.add('show');
-                if (pct < 15 || pct >= 100) paint(16);
+                if (pct < 15 || pct >= 95) paint(16);
                 clearInterval(timer);
                 timer = setInterval(function () {
-                    paint(pct + Math.max(1.2, (92 - pct) * 0.15));
+                    // Berhenti halus di maksimal 92% sampai server benar-benar merespons (tidak pernah palsu 100%)
+                    var next = pct + Math.max(0.35, (92 - pct) * 0.12);
+                    paint(Math.min(92, next));
                 }, 160);
             }
             function done() {
@@ -3067,7 +3108,7 @@
                         if (pillEl) pillEl.classList.remove('show');
                         setTimeout(function () { if (active === 0) paint(0); }, 280);
                     }
-                }, 320);
+                }, 260);
             }
             function labelFor(action) {
                 return ACTION_LABELS[action] || 'Memproses data...';
@@ -3075,26 +3116,36 @@
             return { start: start, done: done, labelFor: labelFor };
         })();
 
-        async function apiPost(payload) {
+        async function apiPost(payload, opts) {
             if (!state.gasUrl) throw new Error('URL Web App GAS belum diisi.');
-            AdminLoader.start(AdminLoader.labelFor(payload && payload.action));
+            var silent = !!(opts && opts.silent);
+            var timeoutMs = (opts && opts.timeoutMs) || 35000;
+            if (!silent) AdminLoader.start(AdminLoader.labelFor(payload && payload.action));
             var res;
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
             try {
                 try {
-                    res = await fetch(state.gasUrl, {
+                    var fetchOpts = {
                         method: 'POST',
                         redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
-                    });
+                    };
+                    if (controller) fetchOpts.signal = controller.signal;
+                    res = await fetch(state.gasUrl, fetchOpts);
                 } catch (netErr) {
+                    if (netErr && netErr.name === 'AbortError') {
+                        throw new Error('Server Google Apps Script terlalu lama merespons (timeout). Coba klik ulang sekali lagi.');
+                    }
                     throw new Error('Gagal terhubung ke Google Apps Script (Failed to fetch). Pastikan di Apps Script sudah Deploy Versi Baru dengan akses "Siapa saja (Anyone)".');
                 }
                 var json = await res.json();
                 if (!json.ok) throw new Error(json.error || 'Terjadi kesalahan pada server.');
                 return json;
             } finally {
-                AdminLoader.done();
+                if (timeoutId) clearTimeout(timeoutId);
+                if (!silent) AdminLoader.done();
             }
         }
 
@@ -3173,6 +3224,7 @@
         }
 
         document.getElementById('btnLogout').onclick = function () {
+            try { localStorage.removeItem(getAdminCacheKey()); } catch (e) { }
             sessionStorage.removeItem('desa_admin_user');
             sessionStorage.removeItem('desa_admin_pass');
             state.username = '';
@@ -3180,7 +3232,7 @@
             location.reload();
         };
 
-        document.getElementById('btnRefresh').onclick = loadAdminData;
+        document.getElementById('btnRefresh').onclick = function () { loadAdminData(true); };
         function closeMobileMenu() {
             document.getElementById('sidebar').classList.remove('open');
             var bd = document.getElementById('sideBackdrop');
@@ -3192,6 +3244,47 @@
             if (bd) bd.classList.toggle('show', open);
         };
 
+        var TAB_TABLE_MAP = {
+            profil: ['Dusun'],
+            perangkat: ['Perangkat'],
+            bpd: ['BPD'],
+            lembaga: ['Lembaga'],
+            apbdes: ['APBDes'],
+            'produk-hukum': ['ProdukHukum'],
+            konten: ['Layanan', 'Transparansi', 'Potensi'],
+            umkm: ['UMKM'],
+            berita: ['Berita'],
+            agenda: ['Agenda'],
+            users: ['Users']
+        };
+        var _renderedTables = {};
+        var _extLoadedThisSession = false;
+        var _extLoadingPromise = null;
+        function ensureTabRendered(tab) {
+            var list = TAB_TABLE_MAP[tab] || [];
+            list.forEach(function (t) {
+                if (!_renderedTables[t]) {
+                    renderTable(t);
+                    _renderedTables[t] = true;
+                }
+            });
+            if (tab === 'apbdes') {
+                updateApbdesSourceUI();
+                updateApbdesSummary();
+                if (!_extLoadedThisSession) loadExternalAdminData(false);
+            }
+            if (tab === 'pembangunan') {
+                renderPembangunanAdmin();
+                if (!_extLoadedThisSession) loadExternalAdminData(false);
+            }
+            if (tab === 'umkm') updateUmkmAdminSummary();
+            if (tab === 'agenda') updateAgendaAdminSummary();
+        }
+        function getActiveAdminTab() {
+            var act = document.querySelector('.nav-item.active');
+            return act ? act.dataset.tab : 'umum';
+        }
+
         // Tab Navigation
         document.querySelectorAll('.nav-item').forEach(function (btn) {
             btn.onclick = function () {
@@ -3199,6 +3292,7 @@
                 document.querySelectorAll('.nav-item').forEach(function (x) { x.classList.toggle('active', x === btn) });
                 document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.toggle('hidden', p.dataset.panel !== tab) });
                 document.getElementById('pageTitle').textContent = btn.textContent.replace(/\d+$/, '').trim();
+                ensureTabRendered(tab);
                 closeMobileMenu();
             };
         });
@@ -3241,30 +3335,134 @@
             return !!owner && owner === me;
         }
 
-        async function loadAdminData() {
-            toast('Memuat data dari Spreadsheet...');
+        function getAdminCacheKey() {
+            return 'desa_admin_cache_v1_' + String(state.username || 'guest').toLowerCase();
+        }
+        function saveAdminLocalCache(data) {
             try {
-                var res = await apiPost({ action: 'getAdminData', username: state.username, password: state.password });
-                if (res.apbdes && res.apbdes.length) {
-                    res.apbdes.forEach(function (r) {
-                        if (!r.jenis || !String(r.jenis).trim()) r.jenis = 'Belanja';
-                    });
+                if (!data || !data.pengaturan) return;
+                localStorage.setItem(getAdminCacheKey(), JSON.stringify(data));
+            } catch (e) { }
+        }
+        function readAdminLocalCache() {
+            try {
+                var raw = localStorage.getItem(getAdminCacheKey());
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function applyAdminDataToUI(res, preserveExternal) {
+            if (res.apbdes && res.apbdes.length) {
+                res.apbdes.forEach(function (r) {
+                    if (!r.jenis || !String(r.jenis).trim()) r.jenis = 'Belanja';
+                });
+            }
+            if (res.user) {
+                state.user = res.user;
+                applyUserPermissions(res.user);
+            }
+            if (preserveExternal && state.data) {
+                if (res.external_deferred) {
+                    if (state.data.apbdes && state.data.apbdes.length) res.apbdes = state.data.apbdes;
+                    if (state.data.apbdes_meta && state.data.apbdes_meta.source !== 'loading') res.apbdes_meta = state.data.apbdes_meta;
+                    if (state.data.pembangunan && state.data.pembangunan.length) res.pembangunan = state.data.pembangunan;
+                    if (state.data.pembangunan_meta && state.data.pembangunan_meta.source !== 'loading') res.pembangunan_meta = state.data.pembangunan_meta;
                 }
-                if (res.user) {
-                    state.user = res.user;
-                    applyUserPermissions(res.user);
+            }
+            state.data = res;
+            _renderedTables = {};
+            fillSettingsForm(res.pengaturan || {});
+            ensureTabRendered(getActiveAdminTab());
+            renderMessages(res.pesan || []);
+        }
+
+        async function loadExternalAdminData(forceRefresh, silent) {
+            if (_extLoadingPromise && !forceRefresh) return _extLoadingPromise;
+            _extLoadingPromise = (async function () {
+                try {
+                    var extRes = await apiPost({
+                        action: 'getExternalData',
+                        username: state.username,
+                        password: state.password,
+                        forceRefresh: !!forceRefresh
+                    }, { silent: !!silent, timeoutMs: 45000 });
+                    if (!state.data) state.data = {};
+                    if (extRes.apbdes && extRes.apbdes.length) {
+                        extRes.apbdes.forEach(function (r) {
+                            if (!r.jenis || !String(r.jenis).trim()) r.jenis = 'Belanja';
+                        });
+                    }
+                    state.data.apbdes = extRes.apbdes || [];
+                    state.data.apbdes_meta = extRes.apbdes_meta || { source: 'local' };
+                    state.data.pembangunan = extRes.pembangunan || [];
+                    state.data.pembangunan_meta = extRes.pembangunan_meta || { source: 'none' };
+                    state.data.external_deferred = false;
+                    _extLoadedThisSession = true;
+                    _renderedTables['APBDes'] = false;
+                    if (getActiveAdminTab() === 'apbdes') {
+                        renderTable('APBDes');
+                        _renderedTables['APBDes'] = true;
+                    }
+                    updateApbdesSourceUI();
+                    updateApbdesSummary();
+                    renderPembangunanAdmin();
+                    saveAdminLocalCache(state.data);
+                    return extRes;
+                } catch (err) {
+                    console.warn('Gagal muat data eksternal:', err.message);
+                    return null;
+                } finally {
+                    _extLoadingPromise = null;
                 }
-                state.data = res;
-                fillSettingsForm(res.pengaturan || {});
-                updateApbdesSourceUI();
-                Object.keys(TABLE_FIELDS).forEach(function (t) { renderTable(t) });
-                updateApbdesSummary();
-                updateAgendaAdminSummary();
-                renderPembangunanAdmin();
-                renderMessages(res.pesan || []);
-                toast('Data berhasil dimuat ✓');
+            })();
+            return _extLoadingPromise;
+        }
+
+        var _isLoadingAdmin = false;
+        async function loadAdminData(forceRefresh) {
+            if (_isLoadingAdmin) return;
+            _isLoadingAdmin = true;
+            var isForce = forceRefresh === true;
+            var btnRef = document.getElementById('btnRefresh');
+            if (btnRef) { btnRef.disabled = true; btnRef.textContent = '⏳ Memuat...'; }
+
+            // 1. Tampilkan INSTAN dari cache lokal (0 detik) saat buka awal
+            var hadCache = false;
+            if (!isForce) {
+                var cached = readAdminLocalCache();
+                if (cached && cached.pengaturan) {
+                    hadCache = true;
+                    applyAdminDataToUI(cached, false);
+                }
+            }
+
+            var t0 = Date.now();
+            toast(hadCache ? '↻ Menyinkronkan data terbaru...' : '⏳ Memuat data Admin Panel...');
+            try {
+                // 2. Muat data lokal Website saja (1 Spreadsheet, super cepat, tanpa bentrok request eksternal)
+                var res = await apiPost({
+                    action: 'getAdminData',
+                    username: state.username,
+                    password: state.password,
+                    skipExternal: true,
+                    forceRefresh: isForce
+                }, { silent: hadCache, timeoutMs: 35000 });
+                applyAdminDataToUI(res, true);
+                saveAdminLocalCache(state.data);
+                var dt = ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',');
+                toast('Data siap dalam ' + dt + ' dtk ✓');
+
+                // 3. Muat data eksternal (Siskeudes & SPJ) HANYA jika tabnya aktif atau diminta refresh paksa
+                var curTab = getActiveAdminTab();
+                if (isForce || curTab === 'apbdes' || curTab === 'pembangunan') {
+                    await loadExternalAdminData(isForce, !isForce);
+                    if (isForce) toast('Data APBDes & Pembangunan ikut diperbarui ✓');
+                }
             } catch (err) {
                 toast('Gagal memuat: ' + err.message);
+            } finally {
+                _isLoadingAdmin = false;
+                if (btnRef) { btnRef.disabled = false; btnRef.textContent = '↻ Muat Ulang'; }
             }
         }
 
@@ -3519,23 +3717,31 @@
             }
         }
 
+        var _isSavingAdmin = false;
         async function saveSettingsForm() {
+            if (_isSavingAdmin) return;
+            _isSavingAdmin = true;
             var settings = {};
             document.querySelectorAll('[data-set]').forEach(function (el) {
                 settings[el.dataset.set] = el.value;
             });
+            var t0 = Date.now();
             try {
-                toast('Menyimpan pengaturan...');
+                toast('⏳ Menyimpan pengaturan...');
                 await apiPost({ action: 'saveSettings', username: state.username, password: state.password, settings: settings });
                 applyColorPalette(settings.theme_preset || 'zamrud', settings.theme_primary || '', settings.theme_accent || '', settings.theme_bg || '', true);
                 if (state.data) {
                     state.data.pengaturan = Object.assign({}, state.data.pengaturan || {}, settings);
                     renderMessages(state.data.pesan || []);
+                    saveAdminLocalCache(state.data);
                 }
                 try { localStorage.removeItem('desa_site_cache_v1'); } catch (e) { }
-                toast('Pengaturan & tema tersimpan ✓');
+                var dt = ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',');
+                toast('Pengaturan & tema tersimpan dalam ' + dt + ' dtk ✓');
             } catch (err) {
                 toast('Gagal menyimpan: ' + err.message);
+            } finally {
+                _isSavingAdmin = false;
             }
         }
 
@@ -3574,13 +3780,14 @@
         }
         async function saveApbdesSource() {
             await saveSettingsForm();
-            await loadAdminData();
+            await loadExternalAdminData(true);
+            toast('Sumber data eksternal berhasil disinkronkan ✓');
         }
         async function syncExternalApbdesNow() {
             try {
-                toast('Menyinkronkan data terbaru dari Spreadsheet Keuangan...');
-                await apiPost({ action: 'clearCache', username: state.username, password: state.password });
-                await loadAdminData();
+                toast('⏳ Menyinkronkan data terbaru dari Siskeudes & SPJ...');
+                await loadExternalAdminData(true);
+                toast('Data APBDes & Pembangunan terbaru berhasil dimuat ✓');
             } catch (err) {
                 toast('Gagal sinkronisasi: ' + err.message);
             }
@@ -3676,6 +3883,7 @@
             { k: 'pembangunan', l: '🏗️ Pembangunan' },
             { k: 'produk-hukum', l: '📜 Produk Hukum' },
             { k: 'konten', l: '📋 Layanan & Potensi' },
+            { k: 'umkm', l: '🛍️ UMKM & Lapak Desa' },
             { k: 'berita', l: '📰 Berita Desa' },
             { k: 'agenda', l: '📅 Agenda Kegiatan' },
             { k: 'pesan', l: '💬 Pesan Warga' },
@@ -3685,18 +3893,37 @@
         var ALL_MENU_KEYS = USER_MENU_LIST.map(function (m) { return m.k; });
         var USER_ROLE_PRESETS = {
             admin:            { label: '🛡️ Administrator (Akses Penuh)', grp: 'admin', tabs: ALL_MENU_KEYS.slice(), caps: ['settings', 'allnews'] },
-            operator:         { label: '💻 Operator Desa', grp: 'perangkat', tabs: ['umum', 'profil', 'perangkat', 'bpd', 'lembaga', 'produk-hukum', 'konten', 'berita', 'agenda', 'pesan'], caps: ['settings'] },
+            operator:         { label: '💻 Operator Desa', grp: 'perangkat', tabs: ['umum', 'profil', 'perangkat', 'bpd', 'lembaga', 'produk-hukum', 'konten', 'umkm', 'berita', 'agenda', 'pesan'], caps: ['settings'] },
             kaur_keuangan:    { label: '💰 Kaur Keuangan', grp: 'perangkat', tabs: ['apbdes', 'produk-hukum'], caps: ['settings'] },
             kasi_pembangunan: { label: '🏗️ Kasi Pembangunan / TPK', grp: 'perangkat', tabs: ['pembangunan', 'berita', 'agenda'], caps: [] },
             pelayanan:        { label: '📞 Pelayanan & Pengaduan', grp: 'perangkat', tabs: ['konten', 'pesan', 'agenda', 'berita'], caps: ['settings'] },
             bpd:              { label: '👥 BPD', grp: 'lembaga', tabs: ['bpd', 'berita', 'agenda', 'pesan'], caps: [] },
-            karang_taruna:    { label: '⚡ Karang Taruna', grp: 'lembaga', tabs: ['berita', 'agenda'], caps: [] },
-            pkk:              { label: '👩 TP-PKK', grp: 'lembaga', tabs: ['berita', 'agenda'], caps: [] },
+            karang_taruna:    { label: '⚡ Karang Taruna', grp: 'lembaga', tabs: ['umkm', 'berita', 'agenda'], caps: [] },
+            pkk:              { label: '👩 TP-PKK', grp: 'lembaga', tabs: ['umkm', 'berita', 'agenda'], caps: [] },
             posyandu:         { label: '🩺 Posyandu', grp: 'lembaga', tabs: ['berita', 'agenda'], caps: [] },
-            bumdes:           { label: '🏪 BUMDes', grp: 'lembaga', tabs: ['lembaga', 'berita', 'agenda'], caps: [] },
-            kdmp:             { label: '🏬 KDMP (Koperasi Merah Putih)', grp: 'lembaga', tabs: ['lembaga', 'berita', 'agenda'], caps: [] },
+            bumdes:           { label: '🏪 BUMDes', grp: 'lembaga', tabs: ['lembaga', 'umkm', 'berita', 'agenda'], caps: [] },
+            kdmp:             { label: '🏬 KDMP (Koperasi Merah Putih)', grp: 'lembaga', tabs: ['lembaga', 'umkm', 'berita', 'agenda'], caps: [] },
             kustom:           { label: '🎛️ Peran Kustom (Atur Sendiri)', grp: 'kustom', tabs: ['berita', 'agenda'], caps: [] }
         };
+
+        function updateUmkmAdminSummary() {
+            var box = document.getElementById('umkmAdminSummary');
+            if (!box) return;
+            var rows = (state.data && state.data.umkm) || [];
+            var tokoMap = {}, katMap = {}, promoCnt = 0, totStok = 0;
+            rows.forEach(function (r) {
+                if (r.toko) tokoMap[String(r.toko).trim()] = true;
+                if (r.kategori) katMap[String(r.kategori).trim()] = true;
+                var h = parseRpNum(r.harga), c = parseRpNum(r.harga_coret);
+                if (c > h && h > 0) promoCnt++;
+                totStok += Number(String(r.stok || '0').replace(/[^\d]/g, '')) || 0;
+            });
+            box.innerHTML =
+                '<div class="apb-kpi-box"><small>🛍️ Total Produk</small><strong>' + rows.length + ' Produk</strong><span>Tampil di halaman #umkm</span></div>' +
+                '<div class="apb-kpi-box"><small>🏪 Lapak / Toko</small><strong>' + Object.keys(tokoMap).length + ' Lapak</strong><span>Pelaku UMKM aktif</span></div>' +
+                '<div class="apb-kpi-box"><small>🏷️ Promo Diskon</small><strong>' + promoCnt + ' Produk</strong><span>' + Object.keys(katMap).length + ' kategori aktif</span></div>' +
+                '<div class="apb-kpi-box"><small>📦 Total Stok</small><strong>' + totStok + ' Unit</strong><span>Siap dipesan warga</span></div>';
+        }
         var usersFilterGroup = 'semua';
 
         function setUsersFilter(grp) {
@@ -3964,6 +4191,7 @@
             var box = document.getElementById('list-' + tableName);
             if (!box) return;
             if (tableName === 'Agenda') updateAgendaAdminSummary();
+            if (tableName === 'UMKM') updateUmkmAdminSummary();
 
             var entries = rows.map(function (row, idx) { return { row: row, idx: idx }; });
             if (tableName === 'APBDes' && apbdesAdminFilter !== 'Semua') {
@@ -4400,13 +4628,21 @@
         }
 
         async function saveTableData(tableName) {
+            if (_isSavingAdmin) return;
+            _isSavingAdmin = true;
             var key = KEY_MAP[tableName];
+            var t0 = Date.now();
             try {
-                toast('Menyimpan ' + tableName + '...');
+                toast('⏳ Menyimpan ' + tableName + '...');
                 await apiPost({ action: 'saveTable', username: state.username, password: state.password, table: tableName, rows: state.data[key] || [] });
-                toast('Data ' + tableName + ' tersimpan ✓');
+                saveAdminLocalCache(state.data);
+                try { localStorage.removeItem('desa_site_cache_v1'); } catch (e) { }
+                var dt = ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',');
+                toast('Data ' + tableName + ' tersimpan dalam ' + dt + ' dtk ✓');
             } catch (err) {
                 toast('Gagal menyimpan: ' + err.message);
+            } finally {
+                _isSavingAdmin = false;
             }
         }
 
