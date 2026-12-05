@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <title>Desa Tegalsari – Kecamatan Tegalsari, Kabupaten Banyuwangi</title>
+    <link rel="icon" type="image/png" href="logo-desa-tegalsari.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/shared-theme.css">
+    <link rel="stylesheet" href="assets/css/site-base.css">
+    <link rel="stylesheet" href="assets/css/site-transparansi.css">
+    <link rel="stylesheet" href="assets/css/site-responsive.css">
+    <link rel="stylesheet" href="assets/css/site-sections.css">
+</head>
+
+<body>
+    <div class="top-prog" id="topProg"><div class="top-prog-bar" id="topProgBar"></div></div>
+    <div class="boot-loader" id="bootLoader">
+        <div class="boot-box">
+            <div class="boot-logo"><img src="logo-desa-tegalsari.png" alt="Logo Desa Tegalsari"></div>
+            <p class="boot-title">Portal Desa Tegalsari</p>
+            <p class="boot-sub" id="bootSub">Menyiapkan data website desa...</p>
+            <div class="boot-track"><div class="boot-fill" id="bootFill"></div></div>
+            <div class="boot-pct" id="bootPct">12%</div>
+        </div>
+    </div>
+    <div id="siteHeaderMount"></div>
+
+    <main>
+        <div class="page active" data-page="beranda">
+            <div class="hero">
+                <div class="hero-slides" id="heroSlides"></div>
+                <div class="hero-overlay"></div>
+                <div class="wrap">
+                    <div class="hero-body reveal in">
+                        <span class="tag"></span>
+                        <h1></h1>
+                        <p></p>
+                        <a class="btn p" href="#layanan">Lihat Layanan</a><a class="btn s" href="#profil">Profil Desa</a>
+                    </div>
+                </div>
+                <div class="hero-ctrl">
+                    <button class="hero-arrow" id="slidePrev" type="button" aria-label="Slide sebelumnya">‹</button>
+                    <div class="hero-dots" id="heroDots"></div>
+                    <button class="hero-arrow" id="slideNext" type="button" aria-label="Slide berikutnya">›</button>
+                </div>
+            </div>
+
+            <!-- 2. Akses Cepat Warga -->
+            <section class="home-quick">
+                <div class="wrap">
+                    <div class="home-quick-grid reveal">
+                        <a class="q-tile" href="#surat-online">
+                            <span class="q-ico">📄</span>
+                            <strong>Surat Online</strong>
+                            <small>Ajukan surat mandiri</small>
+                        </a>
+                        <a class="q-tile" href="#apbdes">
+                            <span class="q-ico">💰</span>
+                            <strong>APBDes Live</strong>
+                            <small>Transparansi anggaran</small>
+                        </a>
+                        <a class="q-tile" href="#pembangunan">
+                            <span class="q-ico">🏗️</span>
+                            <strong>Pembangunan</strong>
+                            <small>Progres proyek fisik</small>
+                        </a>
+                        <a class="q-tile" href="#pemerintah-desa">
+                            <span class="q-ico">👔</span>
+                            <strong>Pemerintahan</strong>
+                            <small>Pemdes &amp; BPD</small>
+                        </a>
+                        <a class="q-tile" href="#kontak">
+                            <span class="q-ico">💬</span>
+                            <strong>Lapor Warga</strong>
+                            <small>Aspirasi &amp; pengaduan</small>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Statistik Ringkas -->
+            <section class="stats" style="padding:26px 0 36px">
+                <div class="wrap grid g4">
+                    <div class="card stat reveal"><b data-n="0">0</b><span>Jumlah Penduduk</span></div>
+                    <div class="card stat reveal"><b data-n="0">0</b><span>Kepala Keluarga</span></div>
+                    <div class="card stat reveal"><b data-n="0">0</b><span>Dusun</span></div>
+                    <div class="card stat reveal"><b data-n="0">0</b><span>UMKM Aktif</span></div>
+                </div>
+            </section>
+
+            <!-- 4. Sambutan & Visi Kepala Desa -->
+            <section class="alt home-sec">
+                <div class="wrap">
+                    <div class="home-kades reveal">
+                        <div class="home-kades-left">
+                            <img id="homeKadesFoto" class="home-kades-photo" src="" alt="Foto Kepala Desa" referrerpolicy="no-referrer">
+                            <span class="org-badge">Kepala Desa</span>
+                            <h3 id="homeKadesNama">Kepala Desa Tegalsari</h3>
+                            <small id="homeKadesSub">Pemerintah Desa Tegalsari</small>
+                        </div>
+                        <div>
+                            <span class="apb-chip ok">🏛️ Visi &amp; Arah Pembangunan Desa</span>
+                            <blockquote id="homeKadesVisi" class="home-visi-quote">Terwujudnya Desa Tegalsari yang Asri, Maju, Mandiri, Sejahtera, dan Berakhlak Mulia Berlandaskan Semangat Gotong Royong.</blockquote>
+                            <p id="homeKadesIntro" class="home-kades-intro">Selamat datang di portal resmi Pemerintah Desa Tegalsari. Media keterbukaan informasi publik, layanan administrasi, dan kabar pembangunan desa untuk seluruh warga.</p>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap">
+                                <a class="apb-btn primary" href="#visi-misi">Lihat Visi &amp; Misi Lengkap →</a>
+                                <a class="apb-btn" href="#profil">Sejarah &amp; Profil Desa</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Sorotan Live Transparansi APBDes & Realisasi Pembangunan -->
+            <section class="home-sec">
+                <div class="wrap">
+                    <div class="title reveal" style="margin-bottom:26px">
+                        <h2>Transparansi Desa Terkini</h2>
+                        <p>Ringkasan langsung anggaran APBDes dan progres pembangunan fisik desa</p>
+                    </div>
+                    <div class="grid g2 reveal">
+                        <div class="home-trans-card" style="--ht-c:#2f7d4f" id="homeApbCard">
+                            <div class="home-trans-head">
+                                <h3>💰 Transparansi APBDes <span id="homeApbYr">2026</span></h3>
+                                <span class="apb-chip ok" id="homeApbBadge">Serapan Kas</span>
+                            </div>
+                            <div class="home-trans-big">
+                                <strong id="homeApbBelR">Rp 0</strong>
+                                <span id="homeApbPct">0% dari kas cair</span>
+                            </div>
+                            <div class="apb-bar" style="margin:0"><div class="apb-fill" id="homeApbBar" style="width:0%"></div></div>
+                            <div class="apb-nums">
+                                <div><small>Kas Cair</small><strong id="homeApbKas">Rp 0</strong></div>
+                                <div><small>Pagu Belanja</small><strong id="homeApbPagu">Rp 0</strong></div>
+                                <div><small>Sisa Kas</small><strong id="homeApbSisa" style="color:var(--primary)">Rp 0</strong></div>
+                            </div>
+                            <div>
+                                <a class="apb-btn primary" href="#apbdes">Buka Infografis APBDes →</a>
+                            </div>
+                        </div>
+
+                        <div class="home-trans-card" style="--ht-c:#0ea5e9" id="homePembCard">
+                            <div class="home-trans-head">
+                                <h3>🏗️ Realisasi Pembangunan <span id="homePembYr">2026</span></h3>
+                                <span class="apb-chip ok" id="homePembBadge">0 / 0 Selesai</span>
+                            </div>
+                            <div class="home-trans-big">
+                                <strong id="homePembReal">Rp 0</strong>
+                                <span id="homePembPct" style="color:#0ea5e9">0% terealisasi</span>
+                            </div>
+                            <div class="apb-bar" style="margin:0"><div class="apb-fill" id="homePembBar" style="width:0%;background:#0ea5e9"></div></div>
+                            <div class="apb-nums">
+                                <div><small>Total Paket</small><strong id="homePembCount">0 Paket</strong></div>
+                                <div><small>Pagu Fisik</small><strong id="homePembPagu">Rp 0</strong></div>
+                                <div><small>Sisa Pagu</small><strong id="homePembSisa">Rp 0</strong></div>
+                            </div>
+                            <div>
+                                <a class="apb-btn" href="#pembangunan">Lihat Proyek Pembangunan →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5b. Agenda Kegiatan Resmi Terdekat -->
+            <section class="home-sec" id="homeAgendaSec" style="display:none">
+                <div class="wrap">
+                    <div class="title reveal" style="margin-bottom:24px">
+                        <h2>📅 Agenda Kegiatan Resmi Desa</h2>
+                        <p>Jadwal upacara, lomba gerak jalan, pawai, dan agenda resmi Pemerintah Desa Tegalsari</p>
+                    </div>
+                    <div class="ag-grid g3 reveal" id="homeAgendaGrid"></div>
+                    <div class="home-sec-foot reveal">
+                        <a class="apb-btn primary" href="#agenda">Lihat Semua Agenda Kegiatan →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Berita Desa Terbaru -->
+            <section class="alt home-sec">
+                <div class="wrap">
+                    <div class="title reveal" style="margin-bottom:26px">
+                        <h2>Berita Desa Terbaru</h2>
+                        <p>Kabar dan kegiatan terkini di lingkungan desa</p>
+                    </div>
+                    <div class="grid g3 news"></div>
+                    <div style="text-align:center;margin-top:24px" class="reveal">
+                        <a class="btn s" href="#berita" style="margin:0">Lihat Semua Berita →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Potensi Unggulan & Wilayah Dusun -->
+            <section class="home-sec">
+                <div class="wrap">
+                    <div class="title reveal" style="margin-bottom:26px">
+                        <h2>Potensi Desa &amp; Wilayah Dusun</h2>
+                        <p>Sumber daya unggulan serta pembagian wilayah administratif desa</p>
+                    </div>
+                    <div class="grid g3 reveal" id="homePotensi"></div>
+                    <div class="home-dusun-strip reveal" id="homeDusun"></div>
+                </div>
+            </section>
+
+            <!-- 8. Banner Jam Layanan & Kontak Kantor Desa -->
+            <section style="padding:8px 0 56px">
+                <div class="wrap">
+                    <div class="home-cta-box reveal">
+                        <div class="home-cta-info">
+                            <h3>🏛️ Butuh Layanan Administrasi atau Ingin Menyampaikan Aspirasi?</h3>
+                            <div class="home-cta-meta">
+                                <span id="homeCtaAlamat">📍 Desa Tegalsari, Kec. Tegalsari, Kab. Banyuwangi</span>
+                                <span id="homeCtaJam">🕗 Senin–Jumat, 08.00–15.00 WIB</span>
+                                <span id="homeCtaTelp">📞 (0333) 555-0123</span>
+                            </div>
+                        </div>
+                        <div class="home-cta-btns">
+                            <a class="apb-btn primary" href="#surat-online">📄 Ajukan Surat Online</a>
+                            <a class="apb-btn" href="#kontak">💬 Hubungi / Lapor Warga</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="page" data-page="visi-misi">
+            <div class="wrap" style="max-width:860px">
+                <div class="title reveal">
+                    <h2>Visi &amp; Misi Kepala Desa</h2>
+                    <p>Arah kebijakan dan tujuan pembangunan desa</p>
+                </div>
+
+                <div class="card org-card reveal" style="margin-bottom:22px">
+                    <img class="org-photo" src="" alt="Foto Kepala Desa">
+                    <span class="org-badge">Kepala Desa</span>
+                    <h3></h3>
+                    <p class="kades-wilayah"></p>
+                </div>
+
+                <div class="card visi-box reveal">
+                    <span class="org-badge">Visi Kepala Desa</span>
+                    <p class="visi-quote"></p>
+                </div>
+
+                <div class="card reveal">
+                    <span class="org-badge">Misi Kepala Desa</span>
+                    <ol class="misi-list"></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" data-page="profil">
+            <div class="wrap" style="max-width:920px">
+                <div class="title reveal">
+                    <h2>Sejarah &amp; Wilayah</h2>
+                    <p class="profil-wilayah"></p>
+                </div>
+
+                <div class="card reveal" style="margin-bottom:24px">
+                    <span class="org-badge">Gambaran Umum</span>
+                    <p style="margin:10px 0 14px;color:var(--text)"></p>
+                    <p style="margin:0 0 14px;color:var(--muted)"></p>
+                    <p style="margin:0;color:var(--muted)"></p>
+                </div>
+
+                <div class="org-label reveal">Pembagian Wilayah</div>
+                <div class="grid g3"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="pemerintah-desa">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2>Pemerintah Desa</h2>
+                    <p>Struktur Kepala Desa dan Perangkat Desa Tegalsari</p>
+                </div>
+                <div style="display:flex;justify-content:center;margin:-18px 0 28px" class="reveal">
+                    <div class="apb-tabs">
+                        <a class="apb-tab active" href="#pemerintah-desa">👔 Pemerintah Desa</a>
+                        <a class="apb-tab" href="#bpd">👥 Badan Permusyawaratan Desa (BPD)</a>
+                    </div>
+                </div>
+                <div class="org-block" id="perangkatBlock" style="margin-bottom:0"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="bpd">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2>Badan Permusyawaratan Desa (BPD)</h2>
+                    <p>Lembaga perwakilan masyarakat dan pengawas penyelenggaraan pemerintahan desa</p>
+                </div>
+                <div style="display:flex;justify-content:center;margin:-18px 0 28px" class="reveal">
+                    <div class="apb-tabs">
+                        <a class="apb-tab" href="#pemerintah-desa">👔 Pemerintah Desa</a>
+                        <a class="apb-tab active" href="#bpd">👥 Badan Permusyawaratan Desa (BPD)</a>
+                    </div>
+                </div>
+                <div class="org-block" id="bpdBlock" style="margin-bottom:0"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="lembaga">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2 id="lembagaTitle">Lembaga Desa</h2>
+                    <p id="lembagaSub">Lembaga kemasyarakatan (LKD) dan lembaga ekonomi Desa Tegalsari</p>
+                </div>
+                <div class="lem-tab-wrap reveal" id="lembagaTabs">
+                    <div class="lem-tab-grp">
+                        <span class="lem-grp-tag">LKD</span>
+                        <a class="apb-tab" data-lem="RT/RW" href="#rt-rw">🏘️ RT/RW</a>
+                        <a class="apb-tab" data-lem="PKK" href="#pkk">👩 PKK</a>
+                        <a class="apb-tab" data-lem="Karang Taruna" href="#karang-taruna">⚡ Karang Taruna</a>
+                        <a class="apb-tab" data-lem="Posyandu" href="#posyandu">🩺 Posyandu</a>
+                    </div>
+                    <div class="lem-tab-grp">
+                        <span class="lem-grp-tag">Ekonomi Desa</span>
+                        <a class="apb-tab" data-lem="BUMDes" href="#bumdes">🏪 BUMDes</a>
+                        <a class="apb-tab" data-lem="KDMP" href="#kdmp">🏬 KDMP</a>
+                    </div>
+                </div>
+                <div id="lembagaEconInfo" style="display:none"></div>
+                <div id="lembagaGrid"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="layanan">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2>Layanan Desa</h2>
+                    <p>Urus kebutuhan administrasi dengan lebih mudah</p>
+                </div>
+                <div class="grid g3"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="surat-online">
+            <iframe class="frame-full" src="" title="Layanan Surat Online" loading="lazy"
+                allow="camera; microphone; geolocation; clipboard-write"></iframe>
+            <a class="frame-pop" href="#" target="_blank" rel="noopener">Buka di Tab Baru ↗</a>
+        </section>
+
+        <section class="page" data-page="apbdes">
+            <div class="wrap" style="max-width:1060px">
+                <div class="title reveal">
+                    <h2>Transparansi APBDes</h2>
+                    <p id="apbSubtitle">Infografis Pendapatan, Belanja, dan Pembiayaan Anggaran Desa</p>
+                </div>
+
+                <div class="apb-toolbar reveal">
+                    <div class="apb-years">
+                        <span class="apb-years-lbl">Tahun Anggaran:</span>
+                        <div id="apbYearPills" class="apb-years"></div>
+                        <span id="apbLiveBadge" class="apb-chip ok" style="display:none"></span>
+                    </div>
+                    <div class="apb-actions">
+                        <a id="apbPerdesBtn" class="apb-btn primary" href="#" target="_blank" rel="noopener">📄 Unduh Perdes (PDF)</a>
+                        <button type="button" class="apb-btn" onclick="window.print()">🖨️ Cetak Infografis</button>
+                    </div>
+                </div>
+
+                <div class="apb-overview reveal" id="apbOverview"></div>
+
+                <div class="apb-tabs-row reveal">
+                    <div class="apb-tabs" id="apbTabs" role="tablist">
+                        <button type="button" class="apb-tab" data-apb-tab="Pendapatan" onclick="setApbTab('Pendapatan')">💰 Pendapatan <span class="apb-tab-cnt" id="cntPendapatan">0</span></button>
+                        <button type="button" class="apb-tab active" data-apb-tab="Belanja" onclick="setApbTab('Belanja')">📊 Belanja Desa <span class="apb-tab-cnt" id="cntBelanja">0</span></button>
+                        <button type="button" class="apb-tab" data-apb-tab="Pembiayaan" onclick="setApbTab('Pembiayaan')">🔄 Pembiayaan <span class="apb-tab-cnt" id="cntPembiayaan">0</span></button>
+                    </div>
+                    <div class="apb-sort">
+                        <label for="apbSort">Urutkan:</label>
+                        <select id="apbSort" onchange="drawApbdesView()">
+                            <option value="default">Urutan Standar</option>
+                            <option value="anggaran">Anggaran Terbesar</option>
+                            <option value="persen">Serapan Tertinggi</option>
+                        </select>
+                        <div class="apb-view-toggle" id="apbViewToggle">
+                            <button type="button" class="apb-vbtn active" data-v="grid" onclick="setApbView('grid')">🃏 Grid</button>
+                            <button type="button" class="apb-vbtn" data-v="table" onclick="setApbView('table')">📋 Tabel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apb-viz reveal" id="apbViz">
+                    <div class="apb-viz-card">
+                        <div class="apb-viz-head">
+                            <h3 id="apbDonutTitle">Proporsi Belanja Desa</h3>
+                            <span class="apb-chip" id="apbDonutHint">Klik / sorot irisan</span>
+                        </div>
+                        <div class="apb-donut-wrap">
+                            <div class="apb-donut-box">
+                                <svg viewBox="0 0 180 180" id="apbDonutSvg" aria-label="Grafik proporsi APBDes"></svg>
+                                <div class="apb-donut-center" id="apbDonutCenter">
+                                    <small>Total</small>
+                                    <strong>Rp 0</strong>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                            <div class="apb-legend" id="apbLegend"></div>
+                        </div>
+                    </div>
+
+                    <div class="apb-viz-card">
+                        <div class="apb-viz-head">
+                            <h3 id="apbGaugeTitle">Tingkat Serapan Belanja</h3>
+                            <span class="apb-chip ok" id="apbGaugeStatus">Berjalan</span>
+                        </div>
+                        <div class="apb-gauge-wrap">
+                            <div class="apb-gauge-box">
+                                <svg viewBox="0 0 120 120" id="apbGaugeSvg" aria-label="Persentase serapan APBDes"></svg>
+                                <div class="apb-gauge-center">
+                                    <strong id="apbGaugePct">0%</strong>
+                                    <small id="apbGaugeSub">dari Kas Cair</small>
+                                </div>
+                            </div>
+                            <div class="apb-gauge-stats">
+                                <div class="apb-g-row"><span id="apbLblA">Kas Sudah Cair</span><strong id="apbTabA">Rp 0</strong></div>
+                                <div class="apb-g-row"><span id="apbLblR">Belanja Riil</span><strong id="apbTabR" style="color:var(--primary)">Rp 0</strong></div>
+                                <div class="apb-g-row"><span id="apbLblS">Sisa Kas</span><strong id="apbTabS">Rp 0</strong></div>
+                            </div>
+                        </div>
+                        <div id="apbGaugeNote" style="font-size:.77rem;color:var(--muted);line-height:1.45;margin-top:2px"></div>
+                        <div class="apb-compare" id="apbCompareBox" style="display:none"></div>
+                    </div>
+                </div>
+
+                <div class="apb-list" id="apbList"></div>
+
+                <div class="apb-perdes-card reveal" id="apbPerdesBanner">
+                    <div>
+                        <h3 id="apbPerdesTitle">📜 Peraturan Desa tentang APBDes</h3>
+                        <p id="apbPerdesDesc">Dokumen resmi APBDes terbuka untuk seluruh masyarakat sebagai wujud transparansi pengelolaan keuangan desa.</p>
+                    </div>
+                    <a id="apbPerdesBannerBtn" class="apb-btn primary" href="#" target="_blank" rel="noopener">📥 Unduh Dokumen Perdes (PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" data-page="pembangunan">
+            <div class="wrap" style="max-width:1060px">
+                <div class="title reveal">
+                    <h2>Realisasi Pembangunan Desa</h2>
+                    <p id="pembSubtitle">Transparansi Proyek Fisik dan Realisasi Pembangunan Desa</p>
+                </div>
+
+                <div class="apb-toolbar reveal">
+                    <div class="apb-years">
+                        <span class="apb-years-lbl">Tahun Anggaran:</span>
+                        <div id="pembYearPills" class="apb-years"></div>
+                        <span id="pembLiveBadge" class="apb-chip ok" style="display:none"></span>
+                    </div>
+                    <div class="apb-actions">
+                        <a class="apb-btn" href="#apbdes">📊 Lihat APBDes</a>
+                        <button type="button" class="apb-btn primary" onclick="window.print()">🖨️ Cetak Laporan</button>
+                    </div>
+                </div>
+
+                <div class="apb-overview g3 reveal" id="pembOverview"></div>
+
+                <div class="apb-viz reveal" id="pembViz">
+                    <div class="apb-viz-card">
+                        <div class="apb-viz-head">
+                            <h3>Alokasi Pembangunan per Kategori</h3>
+                            <span class="apb-chip" id="pembCatCount">0 kategori</span>
+                        </div>
+                        <div id="pembCatBars"></div>
+                    </div>
+
+                    <div class="apb-viz-card">
+                        <div class="apb-viz-head">
+                            <h3>Status &amp; Progres Pelaksanaan</h3>
+                            <span class="apb-chip ok" id="pembDoneBadge">0% selesai</span>
+                        </div>
+                        <div id="pembSplitBox"></div>
+                        <div class="pemb-tpk-box" id="pembTpkBox" style="display:none"></div>
+                    </div>
+                </div>
+
+                <div class="pemb-controls reveal">
+                    <div class="apb-tabs" id="pembStatusTabs">
+                        <button type="button" class="apb-tab active" data-ps="Semua" onclick="setPembStatus('Semua')">Semua <span class="apb-tab-cnt" id="pCntAll">0</span></button>
+                        <button type="button" class="apb-tab" data-ps="Selesai" onclick="setPembStatus('Selesai')">✅ Selesai <span class="apb-tab-cnt" id="pCntDone">0</span></button>
+                        <button type="button" class="apb-tab" data-ps="Berjalan" onclick="setPembStatus('Berjalan')">🚧 Berjalan <span class="apb-tab-cnt" id="pCntRun">0</span></button>
+                        <button type="button" class="apb-tab" data-ps="Direncanakan" onclick="setPembStatus('Direncanakan')">🗓️ Persiapan <span class="apb-tab-cnt" id="pCntPlan">0</span></button>
+                    </div>
+                    <div class="pemb-search-wrap">
+                        <select id="pembCatFilter" onchange="drawPembangunanView()">
+                            <option value="Semua">Semua Kategori</option>
+                            <option value="Jalan & Paving">🛣️ Jalan &amp; Paving</option>
+                            <option value="Irigasi & Drainase">💧 Irigasi &amp; Drainase</option>
+                            <option value="Jembatan">🌉 Jembatan</option>
+                            <option value="Rehab RTLH">🏠 Rehab RTLH</option>
+                            <option value="Fasilitas Desa">🏛️ Fasilitas Desa</option>
+                        </select>
+                        <input type="search" id="pembSearch" placeholder="🔍 Cari proyek, dusun, RT/RW..." oninput="drawPembangunanView()">
+                        <div class="apb-view-toggle" id="pembViewToggle">
+                            <button type="button" class="apb-vbtn active" data-v="grid" onclick="setPembView('grid')">🃏 Grid</button>
+                            <button type="button" class="apb-vbtn" data-v="table" onclick="setPembView('table')">📋 Tabel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apb-list" id="pembList"></div>
+                <div class="pemb-more-wrap" id="pembMoreWrap"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="transparansi">
+            <div class="wrap" style="max-width:1060px">
+                <div class="title reveal">
+                    <h2>Produk Hukum Desa</h2>
+                    <p>Arsip Keputusan Kepala Desa, Peraturan Kepala Desa, dan Peraturan Desa (PDF)</p>
+                </div>
+
+                <div class="apb-toolbar reveal">
+                    <div class="apb-years">
+                        <span class="apb-years-lbl">Tahun:</span>
+                        <div id="phYearPills" class="apb-years"></div>
+                        <span id="phTotalBadge" class="apb-chip ok">0 Dokumen</span>
+                    </div>
+                    <div class="apb-actions">
+                        <a class="apb-btn" href="#apbdes">💰 APBDes</a>
+                        <a class="apb-btn" href="#pembangunan">🏗️ Pembangunan</a>
+                    </div>
+                </div>
+
+                <div class="pemb-controls reveal">
+                    <div class="apb-tabs" id="phTypeTabs">
+                        <button type="button" class="apb-tab active" data-pht="Semua" onclick="setPhType('Semua')">Semua <span class="apb-tab-cnt" id="phCntAll">0</span></button>
+                        <button type="button" class="apb-tab" data-pht="Keputusan Kepala Desa" onclick="setPhType('Keputusan Kepala Desa')">✍️ Keputusan Kades <span class="apb-tab-cnt" id="phCntSk">0</span></button>
+                        <button type="button" class="apb-tab" data-pht="Peraturan Kepala Desa" onclick="setPhType('Peraturan Kepala Desa')">📋 Peraturan Kades <span class="apb-tab-cnt" id="phCntPerkades">0</span></button>
+                        <button type="button" class="apb-tab" data-pht="Peraturan Desa" onclick="setPhType('Peraturan Desa')">📜 Peraturan Desa <span class="apb-tab-cnt" id="phCntPerdes">0</span></button>
+                    </div>
+                    <div class="pemb-search-wrap">
+                        <input type="search" id="phSearch" placeholder="🔍 Cari nomor atau judul produk hukum..." oninput="drawProdukHukumView()">
+                        <div class="apb-view-toggle" id="phViewToggle">
+                            <button type="button" class="apb-vbtn active" data-v="grid" onclick="setPhView('grid')">🃏 Grid</button>
+                            <button type="button" class="apb-vbtn" data-v="table" onclick="setPhView('table')">📋 Tabel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apb-list" id="phList"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="data">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2>Data &amp; Statistik Desa</h2>
+                    <p>Ringkasan demografi dan perkembangan desa</p>
+                </div>
+                <div class="grid g4">
+                    <div class="card stat reveal"><b data-n="0">0</b><span>Jumlah Penduduk</span></div>
+                    <div class="card stat reveal"><b data-n="0">0</b><span>Kepala Keluarga</span></div>
+                    <div class="card stat reveal"><b data-n="0">0</b><span>Dusun</span></div>
+                    <div class="card stat reveal"><b data-n="0">0</b><span>UMKM Aktif</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" data-page="potensi">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2 id="potensiTitle">Potensi Desa</h2>
+                    <p id="potensiSub">Produk lokal, wisata, dan sumber daya unggulan desa</p>
+                </div>
+                <div style="display:flex;justify-content:center;margin:-18px 0 28px" class="reveal">
+                    <div class="apb-tabs" id="potensiTabs">
+                        <a class="apb-tab active" data-pot="Semua" href="#potensi">Semua</a>
+                        <a class="apb-tab" data-pot="UMKM" href="#umkm">🛍️ UMKM &amp; Lapak Desa</a>
+                        <a class="apb-tab" data-pot="Wisata" href="#wisata">🌄 Wisata Desa</a>
+                        <a class="apb-tab" data-pot="Pertanian" href="#pertanian">🌾 Pertanian</a>
+                    </div>
+                </div>
+                <div class="grid g3" id="potensiGrid"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN KHUSUS: UMKM & LAPAK DESA (ONLINE SHOP ALA SHOPEE) -->
+        <section class="page" data-page="umkm">
+            <div class="wrap">
+                <div class="shp-banner reveal">
+                    <div class="shp-top-row">
+                        <div class="shp-brand">
+                            <span class="shp-brand-ico">🛍️</span>
+                            <div>
+                                <h2>Lapak Desa Tegalsari</h2>
+                                <small>Pasar Online UMKM Warga • Pesan Langsung WhatsApp</small>
+                            </div>
+                        </div>
+                        <div class="shp-search-wrap">
+                            <input type="search" id="shpSearch" placeholder="Cari beras organik, keripik, kopi, batik, bibit..." oninput="renderUmkmShop()">
+                            <button type="button" class="shp-search-btn" onclick="renderUmkmShop()">🔍 Cari</button>
+                        </div>
+                        <button type="button" class="shp-cart-btn" onclick="toggleUmkmCart(true)" aria-label="Buka Keranjang Belanja">
+                            <span>🛒</span>
+                            <span class="lbl">Keranjang</span>
+                            <span class="shp-cart-badge" id="shpCartBadge">0</span>
+                        </button>
+                    </div>
+                    <div class="shp-hot-tags">
+                        <span style="font-size:.74rem;font-weight:700;opacity:.9">Populer:</span>
+                        <button type="button" onclick="quickSearchUmkm('Beras')">Beras Organik</button>
+                        <button type="button" onclick="quickSearchUmkm('Keripik')">Keripik Pisang</button>
+                        <button type="button" onclick="quickSearchUmkm('Kopi')">Kopi Robusta</button>
+                        <button type="button" onclick="quickSearchUmkm('Sambal')">Sambal Tempong</button>
+                        <button type="button" onclick="quickSearchUmkm('Batik')">Batik Gajah Oling</button>
+                        <button type="button" onclick="quickSearchUmkm('Madu')">Madu &amp; Herbal</button>
+                    </div>
+                </div>
+
+                <div class="shp-trust reveal">
+                    <div><span>✅</span> 100% Produk Asli Warga</div>
+                    <div><span>🛵</span> COD &amp; Antar Area Desa</div>
+                    <div><span>💬</span> Langsung ke WA Penjual</div>
+                    <div><span>🏪</span> Terverifikasi Pemdes / BUMDes</div>
+                </div>
+
+                <div class="shp-sec-box reveal">
+                    <div class="shp-sec-head">
+                        <h3>🏷️ Kategori Lapak Desa</h3>
+                        <span id="shpLiveInfo" style="font-size:.76rem;color:var(--muted);font-weight:600"></span>
+                    </div>
+                    <div class="shp-cats" id="shpCats"></div>
+                </div>
+
+                <div class="shp-sec-box reveal" id="shpFlashSection" style="display:none">
+                    <div class="shp-sec-head">
+                        <h3 class="flash">⚡ PROMO &amp; PRODUK UNGGULAN DESA</h3>
+                        <span style="font-size:.76rem;color:var(--shp);font-weight:700">Harga Spesial Langsung dari Produsen</span>
+                    </div>
+                    <div class="shp-flash-row" id="shpFlashRow"></div>
+                </div>
+
+                <div class="shp-sortbar reveal">
+                    <div class="shp-sort-left">
+                        <span class="shp-sort-lbl">Urutkan:</span>
+                        <button type="button" class="shp-sbtn active" data-sort="terkait" onclick="setUmkmSort('terkait')">Terkait</button>
+                        <button type="button" class="shp-sbtn" data-sort="terbaru" onclick="setUmkmSort('terbaru')">Terbaru</button>
+                        <button type="button" class="shp-sbtn" data-sort="terlaris" onclick="setUmkmSort('terlaris')">Terlaris</button>
+                        <select id="shpPriceSort" class="shp-select" onchange="setUmkmSort(this.value)">
+                            <option value="terkait">Harga: Default</option>
+                            <option value="termurah">Harga: Rendah ke Tinggi</option>
+                            <option value="termahal">Harga: Tinggi ke Rendah</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <select id="shpDusunFilter" class="shp-select" onchange="renderUmkmShop()">
+                            <option value="Semua">📍 Semua Dusun</option>
+                        </select>
+                        <span id="shpCountLabel" style="font-size:.78rem;font-weight:700;color:var(--muted)">0 Produk</span>
+                    </div>
+                </div>
+
+                <div class="shp-grid" id="shpGrid"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="berita">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2>Berita Desa</h2>
+                    <p>Kabar dan perkembangan terbaru di Desa Tegalsari</p>
+                </div>
+                <div class="grid g3 news"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="agenda">
+            <div class="wrap" style="max-width:1060px">
+                <div class="title reveal">
+                    <h2>📅 Agenda Kegiatan Resmi Desa</h2>
+                    <p>Jadwal resmi kegiatan Desa Tegalsari — upacara hari besar, lomba gerak jalan umum/pelajar, karnaval, hingga musyawarah desa</p>
+                </div>
+                <div class="apb-overview reveal" id="agendaOverview"></div>
+                <div class="ag-grid reveal" id="agendaList"></div>
+            </div>
+        </section>
+
+        <section class="page" data-page="kontak">
+            <div class="wrap">
+                <div class="title reveal">
+                    <h2>Layanan Pengaduan &amp; Hubungi Kami</h2>
+                    <p>Pilih tujuan layanan — Sekretariat untuk urusan umum desa, atau Kepala Dusun sesuai wilayah Anda</p>
+                </div>
+                <div class="aduan-grid reveal" id="aduanContactGrid"></div>
+                <div class="contact">
+                    <ul class="reveal"></ul>
+                    <div class="reveal" id="aduanFormBox">
+                        <label for="msgTujuan" style="display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:5px">Tujuan Pengaduan / Wilayah</label>
+                        <select id="msgTujuan" onchange="onAduanTargetChange()">
+                            <option value="sekretariat">🏛️ Sekretariat / Pelayanan Umum Desa</option>
+                            <option value="krajan1">🏡 Wilayah Dusun Krajan 1 (Kadus Krajan 1)</option>
+                            <option value="krajan2">🏡 Wilayah Dusun Krajan 2 (Kadus Krajan 2)</option>
+                            <option value="mojoroto">🏡 Wilayah Dusun Mojoroto (Kadus Mojoroto)</option>
+                        </select>
+                        <div class="aduan-route-box" id="aduanRouteInfo"></div>
+                        <input id="msgNama" placeholder="Nama Lengkap Anda">
+                        <input id="msgEmail" placeholder="No. HP / WhatsApp (atau Email)">
+                        <textarea id="msgPesan" rows="4" placeholder="Tulis isi laporan, pengaduan, atau aspirasi Anda secara singkat dan jelas..."></textarea>
+                        <div class="aduan-form-acts">
+                            <button type="button" class="btn p" id="send">📨 Kirim Pengaduan</button>
+                            <button type="button" class="btn wa-act" id="sendWa">💬 Kirim via WhatsApp</button>
+                        </div>
+                        <div class="aduan-sent-box" id="aduanSentBox"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="siteChromeBottomMount"></div>
+
+    <script src="config.js"></script>
+    <script src="assets/js/shared/theme-utils.js"></script>
+    <script src="assets/js/shared/lazy-loader.js"></script>
+    <script src="assets/js/site/layout-partials.js"></script>
+    <script src="assets/js/site/core.js"></script>
+    <script src="assets/js/site/home.js"></script>
+    <script src="assets/js/site/router.js"></script>
+</body>
+
+</html>
