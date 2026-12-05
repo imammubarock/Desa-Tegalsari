@@ -4907,6 +4907,689 @@
                 display: none
             }
         }
+
+        /* === UMKM & LAPAK DESA (SHOPEE-STYLE ONLINE SHOP) === */
+        :root {
+            --shp: #ee4d2d;
+            --shp-dark: #d73211;
+            --shp-soft: #fff1ed;
+            --shp-grad: linear-gradient(135deg, #ee4d2d 0%, #f53d2d 48%, #ff7337 100%);
+        }
+        section[data-page="umkm"] {
+            padding-top: 22px;
+            padding-bottom: 56px;
+        }
+        .shp-banner {
+            background: var(--shp-grad);
+            color: #fff;
+            border-radius: 18px;
+            padding: 20px 22px 16px;
+            box-shadow: 0 14px 36px rgba(238, 77, 45, 0.24);
+            position: relative;
+            overflow: hidden;
+        }
+        .shp-banner::after {
+            content: "";
+            position: absolute;
+            right: -40px;
+            top: -50px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 70%);
+            pointer-events: none;
+        }
+        .shp-top-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .shp-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .shp-brand-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .2);
+            border: 1px solid rgba(255, 255, 255, .32);
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+        }
+        .shp-brand h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #fff;
+        }
+        .shp-brand small {
+            display: block;
+            font-size: .74rem;
+            color: rgba(255, 255, 255, .9);
+            margin-top: 2px;
+        }
+        .shp-search-wrap {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            background: #fff;
+            border-radius: 10px;
+            padding: 4px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+        }
+        .shp-search-wrap input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 8px 12px;
+            font-size: .9rem;
+            color: #1e293b;
+            background: transparent;
+            min-width: 0;
+        }
+        .shp-search-btn {
+            background: var(--shp);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 18px;
+            font-weight: 700;
+            font-size: .86rem;
+            cursor: pointer;
+            transition: background .15s;
+            flex-shrink: 0;
+        }
+        .shp-search-btn:hover { background: var(--shp-dark); }
+        .shp-cart-btn {
+            position: relative;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .34);
+            color: #fff;
+            border-radius: 11px;
+            padding: 10px 14px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            transition: background .15s, transform .15s;
+            flex-shrink: 0;
+        }
+        .shp-cart-btn:hover { background: rgba(255, 255, 255, .28); transform: translateY(-1px); }
+        .shp-cart-btn span.lbl { font-size: .82rem; }
+        .shp-cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: #fff;
+            color: var(--shp);
+            font-size: .72rem;
+            font-weight: 900;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+            border: 2px solid var(--shp);
+        }
+        .shp-hot-tags {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .shp-hot-tags button {
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .24);
+            color: #fff;
+            font-size: .74rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .shp-hot-tags button:hover { background: rgba(255, 255, 255, .3); }
+        .shp-trust {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .shp-trust div {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            justify-content: center;
+            text-align: center;
+        }
+        .shp-sec-box {
+            margin-top: 16px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .shp-sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .shp-sec-head h3 {
+            margin: 0;
+            font-size: .92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .shp-sec-head h3.flash {
+            color: var(--shp);
+            font-size: 1rem;
+        }
+        .shp-cats {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+        }
+        .shp-cat-btn {
+            border: 1px solid var(--line);
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 10px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: var(--ink);
+            transition: border-color .16s, transform .16s, background .16s, box-shadow .16s;
+        }
+        .shp-cat-btn .c-ico {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card);
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+        .shp-cat-btn span {
+            font-size: .74rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .shp-cat-btn:hover {
+            border-color: var(--shp);
+            transform: translateY(-2px);
+        }
+        .shp-cat-btn.active {
+            border-color: var(--shp);
+            background: var(--shp-soft);
+            color: var(--shp-dark);
+            box-shadow: 0 4px 12px rgba(238, 77, 45, .15);
+        }
+        .shp-flash-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(160px, 1fr));
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .shp-flash-item {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--bg);
+            cursor: pointer;
+            transition: transform .16s, border-color .16s;
+            display: flex;
+            flex-direction: column;
+        }
+        .shp-flash-item:hover { transform: translateY(-2px); border-color: var(--shp); }
+        .shp-flash-img {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background: #f1f5f9;
+            overflow: hidden;
+        }
+        .shp-flash-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .shp-flash-body { padding: 8px; text-align: center; }
+        .shp-flash-price { color: var(--shp); font-weight: 900; font-size: .95rem; }
+        .shp-flash-bar {
+            margin-top: 6px;
+            height: 15px;
+            border-radius: 999px;
+            background: #ffcabd;
+            position: relative;
+            overflow: hidden;
+        }
+        .shp-flash-bar i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #ee4d2d, #ff7337);
+            border-radius: 999px;
+        }
+        .shp-flash-bar span {
+            position: absolute;
+            inset: 0;
+            font-size: .64rem;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            display: grid;
+            place-items: center;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+        }
+        .shp-sortbar {
+            margin-top: 16px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .shp-sort-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .shp-sort-lbl { font-size: .8rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+        .shp-sbtn {
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s;
+        }
+        .shp-sbtn:hover { border-color: var(--shp); color: var(--shp); }
+        .shp-sbtn.active {
+            background: var(--shp);
+            border-color: var(--shp);
+            color: #fff;
+        }
+        .shp-select {
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: .8rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .shp-grid {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .shp-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+            position: relative;
+        }
+        .shp-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--shp);
+            box-shadow: 0 10px 26px rgba(238, 77, 45, .14);
+        }
+        .shp-thumb {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background: #f1f5f9;
+            overflow: hidden;
+        }
+        .shp-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .35s ease;
+        }
+        .shp-card:hover .shp-thumb img { transform: scale(1.06); }
+        .shp-badge {
+            position: absolute;
+            top: 8px;
+            left: 0;
+            background: var(--shp);
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 800;
+            padding: 3px 8px 3px 7px;
+            border-radius: 0 6px 6px 0;
+            letter-spacing: .02em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+        }
+        .shp-badge.bumdes { background: #15803d; }
+        .shp-badge.halal { background: #0f766e; }
+        .shp-badge.baru { background: #2563eb; }
+        .shp-disc {
+            position: absolute;
+            top: 0;
+            right: 8px;
+            background: linear-gradient(180deg, #ffe97a, #ffd424);
+            color: var(--shp-dark);
+            font-size: .66rem;
+            font-weight: 900;
+            padding: 3px 6px 5px;
+            border-radius: 0 0 6px 6px;
+            line-height: 1.05;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .14);
+        }
+        .shp-disc small { display: block; font-size: .56rem; font-weight: 800; color: #9a3412; }
+        .shp-body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 6px;
+        }
+        .shp-title {
+            font-size: .83rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.32;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.2em;
+        }
+        .shp-tags {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .shp-tag {
+            font-size: .62rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            border: 1px solid #f97316;
+            color: var(--shp);
+            background: var(--shp-soft);
+        }
+        .shp-tag.cod {
+            border-color: #16a34a;
+            color: #15803d;
+            background: rgba(22, 163, 74, .09);
+        }
+        .shp-price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .shp-price {
+            color: var(--shp);
+            font-size: .98rem;
+            font-weight: 900;
+        }
+        .shp-old {
+            color: var(--muted);
+            font-size: .72rem;
+            text-decoration: line-through;
+        }
+        .shp-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: .7rem;
+            color: var(--muted);
+        }
+        .shp-star { color: #f59e0b; font-weight: 800; }
+        .shp-loc {
+            font-size: .69rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-top: 5px;
+            border-top: 1px dashed var(--line);
+        }
+        .shp-quick-add {
+            margin-top: 4px;
+            width: 100%;
+            border: 1px solid var(--shp);
+            background: var(--shp-soft);
+            color: var(--shp);
+            font-size: .74rem;
+            font-weight: 800;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background .15s, color .15s;
+        }
+        .shp-quick-add:hover { background: var(--shp); color: #fff; }
+
+        /* Modal Detail Produk & Drawer Keranjang ala Shopee */
+        .shp-modal-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .shp-modal-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #f1f5f9;
+        }
+        .shp-detail-pricebox {
+            background: var(--shp-soft);
+            border: 1px solid rgba(238, 77, 45, .18);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 12px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .shp-detail-price { font-size: 1.55rem; font-weight: 900; color: var(--shp); }
+        .shp-detail-disc {
+            background: var(--shp);
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .shp-qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--card);
+        }
+        .shp-qty button {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .shp-qty span {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 800;
+            font-size: .9rem;
+        }
+        .shp-btn-cart {
+            border: 1.5px solid var(--shp);
+            background: var(--shp-soft);
+            color: var(--shp);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: .86rem;
+            cursor: pointer;
+            transition: all .15s;
+        }
+        .shp-btn-cart:hover { background: #ffe4dc; }
+        .shp-btn-buy {
+            border: none;
+            background: var(--shp-grad);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: .86rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(238, 77, 45, .28);
+            transition: filter .15s;
+        }
+        .shp-btn-buy:hover { filter: brightness(1.06); }
+        .shp-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .55);
+            backdrop-filter: blur(4px);
+            z-index: 950;
+            display: none;
+            justify-content: flex-end;
+        }
+        .shp-drawer.open { display: flex; }
+        .shp-drawer-panel {
+            width: min(440px, 100%);
+            height: 100%;
+            background: var(--card);
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -12px 0 40px rgba(0, 0, 0, .25);
+        }
+        .shp-drawer-head {
+            background: var(--shp-grad);
+            color: #fff;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .shp-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .shp-cart-item {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--bg);
+            align-items: center;
+        }
+        .shp-cart-item img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .shp-drawer-foot {
+            padding: 14px 16px;
+            border-top: 1px solid var(--line);
+            background: var(--card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .shp-toast {
+            position: fixed;
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #1e293b;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: .84rem;
+            font-weight: 700;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .22s, transform .22s;
+        }
+        .shp-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 1120px) {
+            .shp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .shp-cats { grid-template-columns: repeat(4, 1fr); }
+            .shp-flash-row { grid-template-columns: repeat(4, minmax(150px, 1fr)); }
+        }
+        @media (max-width: 820px) {
+            .shp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .shp-trust { grid-template-columns: repeat(2, 1fr); }
+            .shp-modal-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .shp-banner { padding: 14px; border-radius: 14px; }
+            .shp-cart-btn span.lbl { display: none; }
+            .shp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .shp-cats { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+            .shp-cat-btn { padding: 8px 4px; }
+            .shp-cat-btn .c-ico { width: 36px; height: 36px; font-size: 1.1rem; }
+            .shp-flash-row { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+        }
     </style>
 </head>
 
@@ -5568,6 +6251,86 @@
             </div>
         </section>
 
+        <!-- HALAMAN KHUSUS: UMKM & LAPAK DESA (ONLINE SHOP ALA SHOPEE) -->
+        <section class="page" data-page="umkm">
+            <div class="wrap">
+                <div class="shp-banner reveal">
+                    <div class="shp-top-row">
+                        <div class="shp-brand">
+                            <span class="shp-brand-ico">🛍️</span>
+                            <div>
+                                <h2>Lapak Desa Tegalsari</h2>
+                                <small>Pasar Online UMKM Warga • Pesan Langsung WhatsApp</small>
+                            </div>
+                        </div>
+                        <div class="shp-search-wrap">
+                            <input type="search" id="shpSearch" placeholder="Cari beras organik, keripik, kopi, batik, bibit..." oninput="renderUmkmShop()">
+                            <button type="button" class="shp-search-btn" onclick="renderUmkmShop()">🔍 Cari</button>
+                        </div>
+                        <button type="button" class="shp-cart-btn" onclick="toggleUmkmCart(true)" aria-label="Buka Keranjang Belanja">
+                            <span>🛒</span>
+                            <span class="lbl">Keranjang</span>
+                            <span class="shp-cart-badge" id="shpCartBadge">0</span>
+                        </button>
+                    </div>
+                    <div class="shp-hot-tags">
+                        <span style="font-size:.74rem;font-weight:700;opacity:.9">Populer:</span>
+                        <button type="button" onclick="quickSearchUmkm('Beras')">Beras Organik</button>
+                        <button type="button" onclick="quickSearchUmkm('Keripik')">Keripik Pisang</button>
+                        <button type="button" onclick="quickSearchUmkm('Kopi')">Kopi Robusta</button>
+                        <button type="button" onclick="quickSearchUmkm('Sambal')">Sambal Tempong</button>
+                        <button type="button" onclick="quickSearchUmkm('Batik')">Batik Gajah Oling</button>
+                        <button type="button" onclick="quickSearchUmkm('Madu')">Madu &amp; Herbal</button>
+                    </div>
+                </div>
+
+                <div class="shp-trust reveal">
+                    <div><span>✅</span> 100% Produk Asli Warga</div>
+                    <div><span>🛵</span> COD &amp; Antar Area Desa</div>
+                    <div><span>💬</span> Langsung ke WA Penjual</div>
+                    <div><span>🏪</span> Terverifikasi Pemdes / BUMDes</div>
+                </div>
+
+                <div class="shp-sec-box reveal">
+                    <div class="shp-sec-head">
+                        <h3>🏷️ Kategori Lapak Desa</h3>
+                        <span id="shpLiveInfo" style="font-size:.76rem;color:var(--muted);font-weight:600"></span>
+                    </div>
+                    <div class="shp-cats" id="shpCats"></div>
+                </div>
+
+                <div class="shp-sec-box reveal" id="shpFlashSection" style="display:none">
+                    <div class="shp-sec-head">
+                        <h3 class="flash">⚡ PROMO &amp; PRODUK UNGGULAN DESA</h3>
+                        <span style="font-size:.76rem;color:var(--shp);font-weight:700">Harga Spesial Langsung dari Produsen</span>
+                    </div>
+                    <div class="shp-flash-row" id="shpFlashRow"></div>
+                </div>
+
+                <div class="shp-sortbar reveal">
+                    <div class="shp-sort-left">
+                        <span class="shp-sort-lbl">Urutkan:</span>
+                        <button type="button" class="shp-sbtn active" data-sort="terkait" onclick="setUmkmSort('terkait')">Terkait</button>
+                        <button type="button" class="shp-sbtn" data-sort="terbaru" onclick="setUmkmSort('terbaru')">Terbaru</button>
+                        <button type="button" class="shp-sbtn" data-sort="terlaris" onclick="setUmkmSort('terlaris')">Terlaris</button>
+                        <select id="shpPriceSort" class="shp-select" onchange="setUmkmSort(this.value)">
+                            <option value="terkait">Harga: Default</option>
+                            <option value="termurah">Harga: Rendah ke Tinggi</option>
+                            <option value="termahal">Harga: Tinggi ke Rendah</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <select id="shpDusunFilter" class="shp-select" onchange="renderUmkmShop()">
+                            <option value="Semua">📍 Semua Dusun</option>
+                        </select>
+                        <span id="shpCountLabel" style="font-size:.78rem;font-weight:700;color:var(--muted)">0 Produk</span>
+                    </div>
+                </div>
+
+                <div class="shp-grid" id="shpGrid"></div>
+            </div>
+        </section>
+
         <section class="page" data-page="berita">
             <div class="wrap">
                 <div class="title reveal">
@@ -5631,6 +6394,33 @@
         <a href="#berita" data-dock="berita"><span>📰</span>Berita</a>
         <button type="button" id="mobMenuBtn" aria-label="Buka Menu"><span>☰</span>Menu</button>
     </nav>
+
+    <!-- MODAL DETAIL PRODUK UMKM ALA SHOPEE -->
+    <div class="news-modal" id="shpProductModal" role="dialog" aria-modal="true" aria-labelledby="shpDetTitle" onclick="if(event.target===this)closeUmkmModal()">
+        <div class="news-dialog" style="max-width:780px">
+            <div class="news-dialog-head">
+                <span class="apb-chip" style="background:var(--shp-soft);color:var(--shp);border-color:rgba(238,77,45,.25)" id="shpDetCat">🛍️ Produk UMKM Desa</span>
+                <button type="button" class="news-dialog-close" onclick="closeUmkmModal()" aria-label="Tutup">×</button>
+            </div>
+            <div class="news-dialog-body" id="shpDetBody"></div>
+        </div>
+    </div>
+
+    <!-- DRAWER KERANJANG BELANJA UMKM -->
+    <div class="shp-drawer" id="shpCartDrawer" onclick="if(event.target===this)toggleUmkmCart(false)">
+        <div class="shp-drawer-panel">
+            <div class="shp-drawer-head">
+                <div>
+                    <strong style="font-size:1rem;display:block">🛒 Keranjang Belanja</strong>
+                    <small style="opacity:.9;font-size:.76rem" id="shpCartSub">Lapak Desa Tegalsari</small>
+                </div>
+                <button type="button" class="news-dialog-close" style="color:#fff;background:rgba(255,255,255,.18)" onclick="toggleUmkmCart(false)" aria-label="Tutup">×</button>
+            </div>
+            <div class="shp-drawer-body" id="shpCartList"></div>
+            <div class="shp-drawer-foot" id="shpCartFoot"></div>
+        </div>
+    </div>
+    <div class="shp-toast" id="shpToast"></div>
 
     <div class="news-modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle" onclick="if(event.target===this)closeNewsModal()">
         <div class="news-dialog">
@@ -7033,7 +7823,378 @@
 
         var pages = document.querySelectorAll('.page');
         var LEMBAGA_ROUTES = { 'rt-rw': 'RT/RW', 'pkk': 'PKK', 'karang-taruna': 'Karang Taruna', 'posyandu': 'Posyandu', 'bumdes': 'BUMDes', 'kdmp': 'KDMP' };
-        var POTENSI_ROUTES = { 'potensi': 'Semua', 'umkm': 'UMKM', 'wisata': 'Wisata', 'pertanian': 'Pertanian' };
+        var POTENSI_ROUTES = { 'potensi': 'Semua', 'wisata': 'Wisata', 'pertanian': 'Pertanian' };
+
+        // === UMKM & LAPAK DESA (ONLINE SHOP ALA SHOPEE) ===
+        var DEFAULT_UMKM_SEED = [
+            { id: 'umkm-1', nama: 'Beras Organik Pandan Wangi Tegalsari 5 Kg', kategori: 'Hasil Tani', harga: 72000, harga_coret: 85000, satuan: 'Sak 5 Kg', toko: 'Gapoktan Tani Makmur', dusun: 'Dusun Mojoroto', wa: '6281234567890', rating: '4.9', terjual: '240', stok: '45', badge: 'BUMDes', deskripsi: 'Beras organik asli panen petani Desa Tegalsari, pulen, wangi alami tanpa pemutih dan pengawet. Siap antar area desa.', foto: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-2', nama: 'Keripik Pisang Cokelat Lumer Khas Banyuwangi 250g', kategori: 'Kuliner', harga: 18000, harga_coret: 22000, satuan: 'Pouch 250g', toko: 'Dapur Bu Sari', dusun: 'Dusun Krajan 1', wa: '6281234567890', rating: '4.9', terjual: '410', stok: '80', badge: 'Star+', deskripsi: 'Keripik pisang kepok pilihan dibalut cokelat premium lumer, renyah tidak keras, halal dan cocok untuk oleh-oleh.', foto: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-3', nama: 'Kopi Robusta Sangrai Asli Banyuwangi 200g', kategori: 'Minuman', harga: 28000, harga_coret: 35000, satuan: 'Pack 200g', toko: 'Kopi Rakyat Tegalsari', dusun: 'Dusun Krajan 2', wa: '6281234567890', rating: '5.0', terjual: '185', stok: '36', badge: 'Laris', deskripsi: 'Biji kopi robusta petik merah disangrai medium-dark secara higienis. Aroma kuat dan nikmat diseduh tubruk atau V60.', foto: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-4', nama: 'Tas Anyaman Bambu & Rotan Handmade Estetik', kategori: 'Kerajinan', harga: 65000, harga_coret: 80000, satuan: 'Pcs', toko: 'Kriya Ibu PKK Tegalsari', dusun: 'Dusun Krajan 1', wa: '6281234567890', rating: '4.8', terjual: '92', stok: '18', badge: 'Star+', deskripsi: 'Tas anyaman tangan karya pengrajin lokal Desa Tegalsari. Kuat, rapi, berlapis furing dan cocok untuk hampers maupun harian.', foto: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-5', nama: 'Sambal Tempong & Pecel Mbak Yanti (Botol 200ml)', kategori: 'Kuliner', harga: 20000, harga_coret: 25000, satuan: 'Botol', toko: 'Warung Mbak Yanti', dusun: 'Dusun Mojoroto', wa: '6281234567890', rating: '4.9', terjual: '320', stok: '60', badge: 'Laris', deskripsi: 'Sambal tempong segar khas Banyuwangi pedas mantap dengan ranti dan jeruk sambal asli. Kemasan segel rapat tahan 2 minggu.', foto: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-6', nama: 'Madu Murni Hutan & Jamu Kunyit Asam 500ml', kategori: 'Minuman', harga: 55000, harga_coret: 68000, satuan: 'Botol 500ml', toko: 'Herbal Sehat Desa', dusun: 'Dusun Krajan 2', wa: '6281234567890', rating: '4.9', terjual: '148', stok: '25', badge: 'Halal', deskripsi: 'Madu murni pilihan dipadu racikan herbal tradisional alami untuk menjaga daya tahan tubuh keluarga setiap hari.', foto: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-7', nama: 'Kain Batik Gajah Oling Cap Asli Tegalsari (2 Meter)', kategori: 'Fashion', harga: 135000, harga_coret: 165000, satuan: 'Potong 2m', toko: 'Sanggar Batik Sekar', dusun: 'Dusun Krajan 1', wa: '6281234567890', rating: '5.0', terjual: '64', stok: '14', badge: 'Star+', deskripsi: 'Kain katun primisima halus motif Gajah Oling khas Banyuwangi, pewarnaan awet tidak mudah luntur, nyaman dipakai.', foto: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600&q=80' },
+            { id: 'umkm-8', nama: 'Bibit Durian Musang King & Alpukat Aligator Unggul', kategori: 'Tanaman', harga: 45000, harga_coret: 55000, satuan: 'Polybag', toko: 'Kebun Bibit Pak Slamet', dusun: 'Dusun Mojoroto', wa: '6281234567890', rating: '4.8', terjual: '115', stok: '90', badge: 'Baru', deskripsi: 'Bibit okulasi sehat tinggi 60–80cm siap tanam, perakaran kuat, cepat berbuah dan bergaransi hidup untuk warga sekitar.', foto: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80' }
+        ];
+        var UMKM_CATS = [
+            { k: 'Semua', l: 'Semua', ico: '🛒' },
+            { k: 'Kuliner', l: 'Kuliner', ico: '🍱' },
+            { k: 'Hasil Tani', l: 'Hasil Tani', ico: '🌾' },
+            { k: 'Minuman', l: 'Minuman', ico: '🥤' },
+            { k: 'Kerajinan', l: 'Kerajinan', ico: '🧶' },
+            { k: 'Fashion', l: 'Fashion', ico: '👗' },
+            { k: 'Tanaman', l: 'Tanaman', ico: '🪴' },
+            { k: 'Jasa', l: 'Jasa & Lainnya', ico: '🔧' }
+        ];
+        var UMKM_CART_KEY = 'desa_umkm_cart_v1';
+        var cachedUmkmRows = DEFAULT_UMKM_SEED.slice();
+        var umkmState = { cat: 'Semua', sort: 'terkait', detailQty: 1, detailId: '' };
+        var umkmCart = [];
+        try { umkmCart = JSON.parse(localStorage.getItem(UMKM_CART_KEY) || '[]') || []; } catch (e) { umkmCart = []; }
+
+        function saveUmkmCart() {
+            try { localStorage.setItem(UMKM_CART_KEY, JSON.stringify(umkmCart)); } catch (e) { }
+            updateUmkmCartBadge();
+        }
+        function updateUmkmCartBadge() {
+            var totalQty = umkmCart.reduce(function (s, it) { return s + (Number(it.qty) || 0); }, 0);
+            var b = document.getElementById('shpCartBadge');
+            if (b) b.textContent = String(totalQty);
+        }
+        function showShpToast(msg) {
+            var el = document.getElementById('shpToast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window._shpToastTimer);
+            window._shpToastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+        }
+        function normWaNumber(raw) {
+            var d = String(raw || '').replace(/[^\d]/g, '');
+            if (!d) {
+                var fallback = (cachedSiteSettings && cachedSiteSettings.telepon) ? String(cachedSiteSettings.telepon).replace(/[^\d]/g, '') : '';
+                d = fallback;
+            }
+            if (d.indexOf('0') === 0) d = '62' + d.slice(1);
+            return d;
+        }
+        function calcUmkmDisc(harga, coret) {
+            var h = parseRp(harga), c = parseRp(coret);
+            if (c > h && h > 0) return Math.round(((c - h) / c) * 100);
+            return 0;
+        }
+        function setUmkmCat(cat) {
+            umkmState.cat = cat || 'Semua';
+            renderUmkmShop();
+        }
+        function setUmkmSort(s) {
+            umkmState.sort = s || 'terkait';
+            document.querySelectorAll('.shp-sbtn').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.sort === umkmState.sort);
+            });
+            var ps = document.getElementById('shpPriceSort');
+            if (ps) {
+                if (umkmState.sort === 'termurah' || umkmState.sort === 'termahal') ps.value = umkmState.sort;
+                else ps.value = 'terkait';
+            }
+            renderUmkmShop();
+        }
+        function quickSearchUmkm(term) {
+            var inp = document.getElementById('shpSearch');
+            if (inp) inp.value = term;
+            umkmState.cat = 'Semua';
+            renderUmkmShop();
+        }
+        function renderUmkmShop() {
+            var list = (cachedUmkmRows && cachedUmkmRows.length) ? cachedUmkmRows : DEFAULT_UMKM_SEED;
+
+            // 1. Kategori Strip
+            var catBox = document.getElementById('shpCats');
+            if (catBox) {
+                catBox.innerHTML = UMKM_CATS.map(function (c) {
+                    return '<button type="button" class="shp-cat-btn' + (umkmState.cat === c.k ? ' active' : '') + '" onclick="setUmkmCat(\'' + escHtml(c.k) + '\')">' +
+                        '<span class="c-ico">' + c.ico + '</span><span>' + escHtml(c.l) + '</span></button>';
+                }).join('');
+            }
+
+            // 2. Filter Dusun dropdown
+            var dusSel = document.getElementById('shpDusunFilter');
+            if (dusSel) {
+                var prevDus = dusSel.value || 'Semua';
+                var dusList = [];
+                list.forEach(function (p) {
+                    var d = String(p.dusun || '').trim();
+                    if (d && dusList.indexOf(d) === -1) dusList.push(d);
+                });
+                dusSel.innerHTML = '<option value="Semua">📍 Semua Dusun</option>' +
+                    dusList.map(function (d) { return '<option value="' + escHtml(d) + '">' + escHtml(d) + '</option>'; }).join('');
+                dusSel.value = dusList.indexOf(prevDus) !== -1 ? prevDus : 'Semua';
+            }
+
+            // 3. Promo / Flash Section (produk yang punya diskon)
+            var flashSec = document.getElementById('shpFlashSection');
+            var flashRow = document.getElementById('shpFlashRow');
+            var promos = list.filter(function (p) { return calcUmkmDisc(p.harga, p.harga_coret) > 0; }).slice(0, 5);
+            if (flashSec && flashRow) {
+                if (promos.length) {
+                    flashSec.style.display = '';
+                    flashRow.innerHTML = promos.map(function (p) {
+                        var disc = calcUmkmDisc(p.harga, p.harga_coret);
+                        var img = fixImgUrl(p.foto, 500) || AVATAR_SVG;
+                        var sold = Number(String(p.terjual || '0').replace(/[^\d]/g, '')) || 0;
+                        var barPct = Math.min(95, Math.max(25, Math.round((sold / 450) * 100)));
+                        return '<div class="shp-flash-item" onclick="openUmkmModal(\'' + escHtml(p.id) + '\')">' +
+                            '<div class="shp-flash-img"><img loading="lazy" referrerpolicy="no-referrer" src="' + escHtml(img) + '" alt="' + escHtml(p.nama) + '">' +
+                            '<span class="shp-disc">-' + disc + '%<small>OFF</small></span></div>' +
+                            '<div class="shp-flash-body"><div class="shp-flash-price">' + fmtRp(parseRp(p.harga)) + '</div>' +
+                            '<div class="shp-flash-bar"><i style="width:' + barPct + '%"></i><span>' + (sold > 150 ? '🔥 TERLARIS' : 'PROMO DESA') + '</span></div></div></div>';
+                    }).join('');
+                } else {
+                    flashSec.style.display = 'none';
+                }
+            }
+
+            // 4. Filter & Sort Produk Utama
+            var q = (document.getElementById('shpSearch') ? document.getElementById('shpSearch').value : '').trim().toLowerCase();
+            var dusVal = dusSel ? dusSel.value : 'Semua';
+            var filtered = list.filter(function (p) {
+                if (umkmState.cat !== 'Semua') {
+                    var pk = String(p.kategori || '').trim().toLowerCase();
+                    if (pk.indexOf(umkmState.cat.toLowerCase()) === -1) return false;
+                }
+                if (dusVal !== 'Semua' && String(p.dusun || '').trim() !== dusVal) return false;
+                if (q) {
+                    var hay = ((p.nama || '') + ' ' + (p.toko || '') + ' ' + (p.kategori || '') + ' ' + (p.dusun || '') + ' ' + (p.deskripsi || '')).toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+
+            if (umkmState.sort === 'termurah') {
+                filtered.sort(function (a, b) { return parseRp(a.harga) - parseRp(b.harga); });
+            } else if (umkmState.sort === 'termahal') {
+                filtered.sort(function (a, b) { return parseRp(b.harga) - parseRp(a.harga); });
+            } else if (umkmState.sort === 'terlaris') {
+                filtered.sort(function (a, b) {
+                    var sa = Number(String(a.terjual || '0').replace(/[^\d]/g, '')) || 0;
+                    var sb = Number(String(b.terjual || '0').replace(/[^\d]/g, '')) || 0;
+                    return sb - sa;
+                });
+            } else if (umkmState.sort === 'terbaru') {
+                filtered = filtered.slice().reverse();
+            }
+
+            var cntEl = document.getElementById('shpCountLabel');
+            if (cntEl) cntEl.textContent = filtered.length + ' Produk';
+            var infoEl = document.getElementById('shpLiveInfo');
+            if (infoEl) {
+                var tokoMap = {};
+                list.forEach(function (p) { if (p.toko) tokoMap[p.toko] = true; });
+                infoEl.textContent = list.length + ' Produk • ' + Object.keys(tokoMap).length + ' Lapak UMKM';
+            }
+
+            var grid = document.getElementById('shpGrid');
+            if (!grid) return;
+            if (!filtered.length) {
+                grid.innerHTML = '<div class="apb-empty" style="grid-column:1 / -1">Produk UMKM tidak ditemukan untuk pencarian/filter ini. <button type="button" class="shp-sbtn active" style="margin-left:8px" onclick="quickSearchUmkm(\'\')">Reset Filter</button></div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(function (p) {
+                var h = parseRp(p.harga), c = parseRp(p.harga_coret);
+                var disc = calcUmkmDisc(h, c);
+                var img = fixImgUrl(p.foto, 500) || AVATAR_SVG;
+                var bdg = String(p.badge || '').trim();
+                var bdgCls = /bumdes/i.test(bdg) ? ' bumdes' : (/halal/i.test(bdg) ? ' halal' : (/baru/i.test(bdg) ? ' baru' : ''));
+                var rating = String(p.rating || '4.9').trim();
+                var terjual = String(p.terjual || '0').trim();
+                return '<article class="shp-card" onclick="openUmkmModal(\'' + escHtml(p.id) + '\')">' +
+                    '<div class="shp-thumb">' +
+                    '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + escHtml(img) + '" alt="' + escHtml(p.nama) + '">' +
+                    (bdg ? '<span class="shp-badge' + bdgCls + '">' + escHtml(bdg) + '</span>' : '') +
+                    (disc > 0 ? '<span class="shp-disc">-' + disc + '%<small>OFF</small></span>' : '') +
+                    '</div>' +
+                    '<div class="shp-body">' +
+                    '<div class="shp-title">' + escHtml(p.nama) + '</div>' +
+                    '<div class="shp-tags"><span class="shp-tag cod">COD Desa</span>' + (p.satuan ? '<span class="shp-tag">' + escHtml(p.satuan) + '</span>' : '') + '</div>' +
+                    '<div class="shp-price-row"><span class="shp-price">' + fmtRp(h) + '</span>' + (c > h ? '<span class="shp-old">' + fmtRp(c) + '</span>' : '') + '</div>' +
+                    '<div class="shp-meta"><span class="shp-star">★ ' + escHtml(rating) + '</span><span>' + escHtml(terjual) + '+ terjual</span></div>' +
+                    '<div class="shp-loc">📍 ' + escHtml(p.dusun || 'Desa Tegalsari') + (p.toko ? ' • ' + escHtml(p.toko) : '') + '</div>' +
+                    '<button type="button" class="shp-quick-add" onclick="event.stopPropagation();addToUmkmCart(\'' + escHtml(p.id) + '\',1)">+ Keranjang</button>' +
+                    '</div></article>';
+            }).join('');
+            updateUmkmCartBadge();
+        }
+
+        function findUmkmById(id) {
+            var list = (cachedUmkmRows && cachedUmkmRows.length) ? cachedUmkmRows : DEFAULT_UMKM_SEED;
+            return list.find(function (x) { return String(x.id) === String(id); }) || null;
+        }
+        function openUmkmModal(id) {
+            var p = findUmkmById(id);
+            if (!p) return;
+            umkmState.detailId = String(p.id);
+            umkmState.detailQty = 1;
+            var h = parseRp(p.harga), c = parseRp(p.harga_coret), disc = calcUmkmDisc(h, c);
+            var img = fixImgUrl(p.foto, 800) || AVATAR_SVG;
+            var catEl = document.getElementById('shpDetCat');
+            if (catEl) catEl.textContent = '🛍️ ' + (p.kategori || 'UMKM Desa') + (p.badge ? ' • ' + p.badge : '');
+            var body = document.getElementById('shpDetBody');
+            if (body) {
+                body.innerHTML =
+                    '<div class="shp-modal-grid">' +
+                    '<img class="shp-modal-img" referrerpolicy="no-referrer" src="' + escHtml(img) + '" alt="' + escHtml(p.nama) + '">' +
+                    '<div>' +
+                    '<h2 id="shpDetTitle" style="margin:0 0 8px;font-size:1.22rem;line-height:1.3">' + escHtml(p.nama) + '</h2>' +
+                    '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)">' +
+                    '<span style="color:#f59e0b;font-weight:800">★ ' + escHtml(p.rating || '4.9') + '</span>' +
+                    '<span>• ' + escHtml(p.terjual || '0') + '+ Terjual</span>' +
+                    '<span>• Stok: <strong>' + escHtml(p.stok || 'Tersedia') + '</strong></span>' +
+                    '</div>' +
+                    '<div class="shp-detail-pricebox">' +
+                    '<span class="shp-detail-price">' + fmtRp(h) + '</span>' +
+                    (c > h ? '<span class="shp-old" style="font-size:.92rem">' + fmtRp(c) + '</span>' : '') +
+                    (disc > 0 ? '<span class="shp-detail-disc">' + disc + '% OFF</span>' : '') +
+                    (p.satuan ? '<span style="font-size:.78rem;color:var(--muted);font-weight:700">/ ' + escHtml(p.satuan) + '</span>' : '') +
+                    '</div>' +
+                    '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:12px">' +
+                    '<span style="font-size:1.35rem">🏪</span>' +
+                    '<div style="font-size:.82rem"><strong style="display:block">' + escHtml(p.toko || 'Lapak Warga Tegalsari') + '</strong><span style="color:var(--muted)">📍 ' + escHtml(p.dusun || 'Desa Tegalsari') + ' • Siap COD / Antar</span></div>' +
+                    '</div>' +
+                    '<p style="margin:0 0 14px;font-size:.88rem;line-height:1.6;color:var(--ink)">' + escHtml(p.deskripsi || 'Produk unggulan asli warga Desa Tegalsari.') + '</p>' +
+                    '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">' +
+                    '<span style="font-size:.84rem;font-weight:700;color:var(--muted)">Jumlah:</span>' +
+                    '<div class="shp-qty"><button type="button" onclick="stepUmkmDetailQty(-1)">−</button><span id="shpDetQty">1</span><button type="button" onclick="stepUmkmDetailQty(1)">+</button></div>' +
+                    '</div>' +
+                    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+                    '<button type="button" class="shp-btn-cart" onclick="addToUmkmCart(\'' + escHtml(p.id) + '\',umkmState.detailQty);closeUmkmModal()">🛒 Masukkan Keranjang</button>' +
+                    '<button type="button" class="shp-btn-buy" onclick="buyNowUmkmWa(\'' + escHtml(p.id) + '\',umkmState.detailQty)">💬 Beli via WhatsApp</button>' +
+                    '</div></div></div>';
+            }
+            var m = document.getElementById('shpProductModal');
+            if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        }
+        function stepUmkmDetailQty(delta) {
+            umkmState.detailQty = Math.max(1, Math.min(99, (umkmState.detailQty || 1) + delta));
+            var el = document.getElementById('shpDetQty');
+            if (el) el.textContent = String(umkmState.detailQty);
+        }
+        function closeUmkmModal() {
+            var m = document.getElementById('shpProductModal');
+            if (m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+        }
+        function addToUmkmCart(id, qty) {
+            var p = findUmkmById(id);
+            if (!p) return;
+            var n = Math.max(1, Number(qty) || 1);
+            var existing = umkmCart.find(function (it) { return String(it.id) === String(p.id); });
+            if (existing) existing.qty += n;
+            else umkmCart.push({ id: p.id, qty: n });
+            saveUmkmCart();
+            showShpToast('🛒 "' + p.nama + '" masuk ke keranjang!');
+        }
+        function updateUmkmCartQty(id, delta) {
+            var idx = umkmCart.findIndex(function (it) { return String(it.id) === String(id); });
+            if (idx === -1) return;
+            umkmCart[idx].qty += delta;
+            if (umkmCart[idx].qty <= 0) umkmCart.splice(idx, 1);
+            saveUmkmCart();
+            renderUmkmCart();
+        }
+        function toggleUmkmCart(show) {
+            var d = document.getElementById('shpCartDrawer');
+            if (!d) return;
+            if (show) {
+                renderUmkmCart();
+                d.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            } else {
+                d.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+        function renderUmkmCart() {
+            var listBox = document.getElementById('shpCartList');
+            var footBox = document.getElementById('shpCartFoot');
+            if (!listBox || !footBox) return;
+            var validItems = [];
+            umkmCart.forEach(function (it) {
+                var p = findUmkmById(it.id);
+                if (p) validItems.push({ p: p, qty: it.qty });
+            });
+            if (!validItems.length) {
+                listBox.innerHTML = '<div style="text-align:center;padding:48px 16px;color:var(--muted)"><div style="font-size:2.6rem;margin-bottom:8px">🛒</div><strong>Keranjang belanja masih kosong</strong><p style="font-size:.82rem;margin-top:6px">Yuk pilih produk UMKM warga Desa Tegalsari!</p></div>';
+                footBox.innerHTML = '<button type="button" class="shp-btn-buy" style="width:100%" onclick="toggleUmkmCart(false)">Mulai Belanja</button>';
+                return;
+            }
+            var grandTotal = 0;
+            listBox.innerHTML = validItems.map(function (row) {
+                var p = row.p, h = parseRp(p.harga), sub = h * row.qty;
+                grandTotal += sub;
+                var img = fixImgUrl(p.foto, 300) || AVATAR_SVG;
+                return '<div class="shp-cart-item">' +
+                    '<img referrerpolicy="no-referrer" src="' + escHtml(img) + '" alt="' + escHtml(p.nama) + '">' +
+                    '<div style="min-width:0">' +
+                    '<div style="font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + escHtml(p.nama) + '</div>' +
+                    '<div style="font-size:.72rem;color:var(--muted);margin:2px 0">🏪 ' + escHtml(p.toko || 'Lapak Desa') + '</div>' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">' +
+                    '<strong style="color:var(--shp);font-size:.88rem">' + fmtRp(sub) + '</strong>' +
+                    '<div class="shp-qty"><button type="button" style="width:26px;height:26px" onclick="updateUmkmCartQty(\'' + escHtml(p.id) + '\',-1)">−</button><span style="min-width:28px;font-size:.8rem">' + row.qty + '</span><button type="button" style="width:26px;height:26px" onclick="updateUmkmCartQty(\'' + escHtml(p.id) + '\',1)">+</button></div>' +
+                    '</div></div></div>';
+            }).join('');
+
+            footBox.innerHTML =
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+                '<input type="text" id="shpBuyerName" placeholder="Nama Pembeli" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;background:var(--bg);color:var(--ink)">' +
+                '<input type="text" id="shpBuyerAddr" placeholder="Dusun / Alamat Antar" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;background:var(--bg);color:var(--ink)">' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between">' +
+                '<span style="font-size:.84rem;color:var(--muted);font-weight:700">Total Belanja (' + validItems.length + ' jenis):</span>' +
+                '<strong style="font-size:1.15rem;color:var(--shp)">' + fmtRp(grandTotal) + '</strong>' +
+                '</div>' +
+                '<button type="button" class="shp-btn-buy" style="width:100%" onclick="checkoutUmkmCartWa()">💬 Checkout via WhatsApp</button>';
+        }
+        function buyNowUmkmWa(id, qty) {
+            var p = findUmkmById(id);
+            if (!p) return;
+            var n = Math.max(1, Number(qty) || 1);
+            var sub = parseRp(p.harga) * n;
+            var wa = normWaNumber(p.wa);
+            var text = 'Halo *' + (p.toko || 'Lapak Desa Tegalsari') + '*,\n' +
+                'Saya ingin memesan produk dari *Lapak Desa Tegalsari*:\n\n' +
+                '• Produk: *' + p.nama + '*\n' +
+                '• Jumlah: ' + n + (p.satuan ? ' ' + p.satuan : ' pcs') + '\n' +
+                '• Total: *' + fmtRp(sub) + '*\n\n' +
+                'Apakah stok masih tersedia? Terima kasih.';
+            var url = wa ? ('https://wa.me/' + wa + '?text=' + encodeURIComponent(text)) : ('https://wa.me/?text=' + encodeURIComponent(text));
+            window.open(url, '_blank', 'noopener');
+        }
+        function checkoutUmkmCartWa() {
+            var validItems = [];
+            umkmCart.forEach(function (it) {
+                var p = findUmkmById(it.id);
+                if (p) validItems.push({ p: p, qty: it.qty });
+            });
+            if (!validItems.length) return;
+            var buyerName = (document.getElementById('shpBuyerName') ? document.getElementById('shpBuyerName').value : '').trim();
+            var buyerAddr = (document.getElementById('shpBuyerAddr') ? document.getElementById('shpBuyerAddr').value : '').trim();
+            var grand = 0;
+            var lines = validItems.map(function (row, idx) {
+                var sub = parseRp(row.p.harga) * row.qty;
+                grand += sub;
+                return (idx + 1) + '. ' + row.p.nama + ' (' + row.qty + 'x) — ' + fmtRp(sub) + ' [' + (row.p.toko || 'Lapak Desa') + ']';
+            });
+            var wa = normWaNumber(validItems[0].p.wa);
+            var text = 'Halo *Lapak Desa Tegalsari*,\nSaya ingin memesan produk UMKM berikut:\n\n' +
+                lines.join('\n') +
+                '\n\n*Total Belanja: ' + fmtRp(grand) + '*' +
+                (buyerName ? '\nNama: ' + buyerName : '') +
+                (buyerAddr ? '\nAlamat/Dusun: ' + buyerAddr : '') +
+                '\n\nMohon konfirmasi ketersediaan & pengiriman. Terima kasih!';
+            var url = wa ? ('https://wa.me/' + wa + '?text=' + encodeURIComponent(text)) : ('https://wa.me/?text=' + encodeURIComponent(text));
+            window.open(url, '_blank', 'noopener');
+        }
+        renderUmkmShop();
         function showPage(name) {
             var raw = String(name || 'beranda').toLowerCase();
             var pageName = raw;
@@ -7310,6 +8471,13 @@
             if (d.potensi && d.potensi.length) {
                 cachedPotensiRows = d.potensi;
                 renderPotensiView();
+            }
+            if (d.umkm && d.umkm.length) {
+                cachedUmkmRows = d.umkm;
+                renderUmkmShop();
+            } else {
+                cachedUmkmRows = DEFAULT_UMKM_SEED.slice();
+                renderUmkmShop();
             }
             if (d.agenda && d.agenda.length) {
                 renderAgendaSection(d.agenda);
